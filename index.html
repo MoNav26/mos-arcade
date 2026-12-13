@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070912">
-<meta name="description" content="MBN ARCADE — hand-built browser games hosted on GitHub Pages. Upload your own HTML games, play instantly, protect your work.">
+<meta name="description" content="MBN ARCADE — hand-built browser games hosted on GitHub Pages. No installs, no accounts — just press start.">
 <title>MBN ARCADE — hand-built browser games</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 8'%3E%3Crect width='11' height='8' fill='%23070912'/%3E%3Cg fill='%23ffb43a'%3E%3Cpath d='M2 0h1v1H2zM8 0h1v1H8zM3 1h1v1H3zM7 1h1v1H7zM2 2h7v1H2zM1 3h2v1H1zM4 3h3v1H4zM8 3h2v1H8zM0 4h11v1H0zM0 5h1v1H0zM2 5h7v1H2zM10 5h1v1h-1zM0 6h1v1H0zM2 6h1v1H2zM8 6h1v1H8zM10 6h1v1h-1zM3 7h2v1H3zM6 7h2v1H6z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -286,8 +286,8 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
 .diffrow{display:flex;align-items:center;gap:12px}
 .diffrow input{flex:1}
 #diffLbl{font-family:var(--pix);font-size:.46rem;color:var(--amber);min-width:58px;text-align:right}
-.publish{border-top:1px solid var(--line);padding:14px 22px;display:flex;align-items:center;gap:12px;background:rgba(9,12,24,.9)}
-.pstat{flex:1;min-width:0}
+.publish{border-top:1px solid var(--line);padding:14px 22px;display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:rgba(9,12,24,.9)}
+.pstat{flex:1;min-width:160px}
 .pstat .pd{display:flex;align-items:center;gap:7px;font-family:var(--pix);font-size:.46rem;letter-spacing:.5px}
 .pstat .pd i{width:8px;height:8px;border-radius:50%;flex:none}
 .pstat.live .pd{color:var(--lime)}.pstat.live .pd i{background:var(--lime);box-shadow:0 0 8px var(--lime)}
@@ -361,13 +361,13 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   <a class="logo" href="#top" aria-label="Back to top"><svg viewBox="0 0 11 8" aria-hidden="true"><g fill="#ffb43a"><path d="M2 0h1v1H2zM8 0h1v1H8zM3 1h1v1H3zM7 1h1v1H7zM2 2h7v1H2zM1 3h2v1H1zM4 3h3v1H4zM8 3h2v1H8zM0 4h11v1H0zM0 5h1v1H0zM2 5h7v1H2zM10 5h1v1h-1zM0 6h1v1H0zM2 6h1v1H2zM8 6h1v1H8zM10 6h1v1h-1zM3 7h2v1H3zM6 7h2v1H6z"/></g></svg><b id="logoName">MBN ARCADE</b></a>
   <nav class="nav-links" aria-label="Sections"><a href="#arcade" data-sec="arcade">ARCADE</a><a href="#about" data-sec="about">ABOUT</a></nav>
   <div class="nav-act">
-    <button id="draftChip" title="Unpublished changes — open the Back Office">DRAFT ●</button>
+    
     <button id="soundBtn" class="icon-btn on" aria-pressed="true" title="Toggle all arcade sound"><span class="sic"></span><span class="sl">ON</span></button>
-    <button id="managerBtn" class="icon-btn" title="Back Office — upload and manage games, no code needed"><span class="mic"></span><span class="sl">BACK&nbsp;OFFICE</span></button>
+    
     <button id="burger" class="icon-btn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu"><span class="bic"></span></button>
   </div>
 </header>
-<div id="mobileMenu" role="navigation" aria-label="Mobile menu"><a href="#arcade">▸ ARCADE</a><a href="#about">▸ ABOUT</a><button id="mmManager">▸ BACK OFFICE</button></div>
+<div id="mobileMenu" role="navigation" aria-label="Mobile menu"><a href="#arcade">▸ ARCADE</a><a href="#about">▸ ABOUT</a></div>
 <main>
   <section class="hero" id="top">
     <div class="hero-bg" id="heroBg"><canvas id="stars" aria-hidden="true"></canvas><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -382,20 +382,20 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   </section>
   <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
   <section id="arcade"><div class="wrap">
-    <div class="sec-head reveal"><div><div class="kicker">SELECT YOUR GAME</div><h2 class="h2">The Arcade</h2><p class="sub">Every cabinet below is a real project. Uploaded HTML games play right inside this page — protected by the Shield.</p></div><button class="btn btn-o small" id="surprise"><span class="i-dice"></span>SURPRISE ME</button></div>
-    <div id="coach" class="reveal" hidden><p><b id="coachWho">Welcome.</b> Drop your own .html games into the Back Office and they become playable cabinets here. The samples below can be deleted anytime.</p><button class="btn btn-p small" id="coachOpen">UPLOAD MY GAMES</button><button class="icon-btn small" id="coachClose" aria-label="Dismiss"><span class="i-x"></span></button></div>
+    <div class="sec-head reveal"><div><div class="kicker">SELECT YOUR GAME</div><h2 class="h2">The Arcade</h2><p class="sub">Every cabinet below is a real project hosted on GitHub Pages. Click any cabinet to inspect or press Play to launch.</p></div><button class="btn btn-o small" id="surprise"><span class="i-dice"></span>SURPRISE ME</button></div>
+    
     <div class="toolbar reveal"><div class="search"><span class="i-search"></span><input id="search" type="text" placeholder="Search cabinets…" aria-label="Search games"></div><div class="selectwrap"><select id="sortSel" aria-label="Sort games"><option value="featured">Featured order</option><option value="az">Title A–Z</option><option value="diff">Hardest first</option><option value="year">Newest first</option></select><span class="i-chev"></span></div><span id="count"></span></div>
     <div id="chips" class="reveal" role="group" aria-label="Filter by genre"></div>
     <div id="grid"></div>
     <div id="empty" hidden><svg viewBox="0 0 10 9" aria-hidden="true"><g fill="#a07bff"><path d="M2 0h6v1H2zM1 1h8v1H1zM0 2h2v2H0zM4 2h2v2H4zM8 2h2v2H8zM0 4h10v4H0z"/></g><path d="M1 8h1v1H1zM3 8h2v1H3zM6 8h2v1H6zM9 8h1v1H9z" fill="#070912"/></svg><h3>No cabinets found</h3><p>The ghost ate your results. Try a different search or genre.</p><button class="btn btn-o small" id="emptyClear">CLEAR FILTERS</button></div>
   </div></section>
   <section id="about"><div class="wrap about-grid">
-    <div class="about-left reveal"><div class="kicker">ABOUT THIS ARCADE</div><h2 class="h2">One file.<br>A whole arcade.</h2><p>This site is a single HTML file hosted on GitHub Pages. Upload your own HTML games in the Back Office and they are stored inside this file — playable instantly, wrapped in the Protection Shield.</p><div class="filechip"><span class="i-code"></span>INDEX.HTML · ZERO DEPENDENCIES TO INSTALL</div><br><a class="btn btn-m" id="ghLink" href="https://github.com/MoNav26" target="_blank" rel="noopener"><span class="i-code"></span>VIEW THE GITHUB SHELF</a></div>
+    <div class="about-left reveal"><div class="kicker">ABOUT THIS ARCADE</div><h2 class="h2">One file.<br>A whole arcade.</h2><p>Hand-built browser games and web tools hosted on GitHub Pages — zero installs, zero accounts, instant play on desktop and mobile.</p><div class="filechip"><span class="i-code"></span>INDEX.HTML · ZERO DEPENDENCIES TO INSTALL</div><br><a class="btn btn-m" id="ghLink" href="https://github.com/MoNav26" target="_blank" rel="noopener"><span class="i-code"></span>VIEW THE GITHUB SHELF</a></div>
     <div>
       <div class="feat reveal" style="--fc:var(--cyan);--i:0"><div class="fi" data-mini="ship" data-mc="#3ee0ff"></div><div><h3>ZERO INSTALLS</h3><p>No downloads, no accounts, no app stores. Click a cabinet and you are playing in seconds — on any device with a browser.</p></div></div>
-      <div class="feat reveal" style="--fc:var(--amber);--i:1"><div class="fi" data-mini="joystick" data-mc="#ffb43a"></div><div><h3>UPLOAD &amp; PLAY</h3><p>Drop a single-file HTML game into the Back Office. It becomes a cabinet with its own cover, details and fullscreen player — no code required.</p></div></div>
-      <div class="feat reveal" style="--fc:var(--mag);--i:2"><div class="fi" data-mini="heart" data-mc="#ff4d9d"></div><div><h3>SHIELDED</h3><p>Right-click, selection, save and view-source shortcuts are blocked, and your game source is stored encoded. Honest limit: a determined developer can still extract browser code.</p></div></div>
-      <div class="steps reveal" style="--i:3"><span class="st"><b>01</b>UPLOAD HTML</span><span class="i-right"></span><span class="st"><b>02</b>DOWNLOAD FILE</span><span class="i-right"></span><span class="st"><b>03</b>PRESS START</span></div>
+      <div class="feat reveal" style="--fc:var(--amber);--i:1"><div class="fi" data-mini="joystick" data-mc="#ffb43a"></div><div><h3>INSTANT LAUNCH</h3><p>Every cabinet opens straight in your browser with its own custom emblem, details, and controls — ready to play in one click.</p></div></div>
+      <div class="feat reveal" style="--fc:var(--mag);--i:2"><div class="fi" data-mini="heart" data-mc="#ff4d9d"></div><div><h3>LIGHTWEIGHT</h3><p>Built as self-contained single-file HTML5 projects with custom graphics, procedural audio, and zero external runtime bloat.</p></div></div>
+      <div class="steps reveal" style="--i:3"><span class="st"><b>01</b>PICK A CABINET</span><span class="i-right"></span><span class="st"><b>02</b>PRESS PLAY</span><span class="i-right"></span><span class="st"><b>03</b>HAVE FUN</span></div>
     </div>
   </div></section>
 </main>
@@ -405,48 +405,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
 </div></footer>
 <div id="scrim"></div>
 <aside id="detail" class="drawer" role="dialog" aria-modal="true" aria-label="Game details"><div class="dhead"><h3>CABINET DETAILS</h3><button class="icon-btn" id="detailClose" data-af aria-label="Close"><span class="i-x"></span></button></div><div class="dbody" id="detailBody"></div></aside>
-<aside id="manager" class="drawer wide" role="dialog" aria-modal="true" aria-label="Back Office">
-  <div class="dhead"><h3>BACK OFFICE</h3><button class="icon-btn" id="mgClose" data-af aria-label="Close"><span class="i-x"></span></button></div>
-  <div class="dbody" id="mgBody">
-    <details class="steps-d"><summary>HOW TO PUBLISH · 3 STEPS · NO CODE <span class="i-chev"></span></summary><div class="sd-body"><ol><li>Press <b>Download index.html</b> at the bottom of this panel.</li><li>On github.com, open your arcade repository → <b>Add file → Upload files</b> → drop the new index.html in (it replaces the old one) → <b>Commit changes</b>.</li><li>Wait about a minute, then refresh <b>username.github.io</b> — your arcade is live. Double-click the downloaded file first to preview it offline.</li></ol></div></details>
-    <div class="mg-sec"><h4>UPLOAD YOUR HTML GAMES</h4>
-      <div id="drop" role="button" tabindex="0" aria-label="Upload HTML game files"><span class="i-upload"></span><b>DROP .HTML GAMES HERE</b><small>or click to choose files · multiple allowed<br>Use single-file games (all code &amp; assets inside one .html). Games with separate asset folders should be hosted as their own GitHub Pages repo and added as a link.</small></div>
-      <input id="fileIn" type="file" accept=".html,.htm,text/html" multiple hidden>
-      <div class="weight"><div class="wt"><span>EMBEDDED LIBRARY WEIGHT</span><span id="weightTx">0 KB</span></div><div class="wb"><i id="weightBar"></i></div></div>
-    </div>
-    <div class="mg-sec"><h4>PROTECTION SHIELD</h4>
-      <div class="swrow"><div class="swl"><b>Shield master</b><small>Enable all protections below</small></div><label class="switch"><input type="checkbox" id="shOn" aria-label="Shield master"><i></i></label></div>
-      <div class="swrow"><div class="swl"><b>Block right-click &amp; selection</b><small>Stops casual save-image / copy-text</small></div><label class="switch"><input type="checkbox" id="shCtx" aria-label="Block right-click and selection"><i></i></label></div>
-      <div class="swrow"><div class="swl"><b>Block save / source / devtools shortcuts</b><small>Ctrl+S · Ctrl+U · Ctrl+P · F12 · Ctrl+Shift+I/J/C</small></div><label class="switch"><input type="checkbox" id="shKeys" aria-label="Block save, source and devtools shortcuts"><i></i></label></div>
-      <div class="swrow"><div class="swl"><b>Watermark the player</b><small>© mark over uploaded games</small></div><label class="switch"><input type="checkbox" id="shMark" aria-label="Watermark the player"><i></i></label></div>
-      <div class="shnote"><b>Honest note:</b> no browser game can be 100% uncopyable — the code must reach the player's device to run. The Shield stops casual copying and stores your source encoded rather than readable, but a determined developer can still extract it. True protection requires server-side logic, which GitHub Pages cannot host.</div>
-    </div>
-    <div class="mg-sec"><h4>SITE SETTINGS</h4>
-      <div class="field"><label for="setName">ARCADE NAME</label><input type="text" id="setName" maxlength="24"></div>
-      <div class="field"><label for="setTag">TAGLINE</label><input type="text" id="setTag" maxlength="110"></div>
-      <div class="frow"><div class="field"><label for="setUser">GITHUB USERNAME</label><input type="text" id="setUser" maxlength="39" placeholder="your-username"></div><div class="field"><label>&nbsp;</label><button class="btn btn-o small" id="applyUser" style="width:100%">APPLY TO SAMPLES</button></div></div>
-      <div class="field"><label for="setProfile">GITHUB PROFILE LINK</label><input type="url" id="setProfile" placeholder="https://github.com/your-username"></div>
-      <div class="hint">Your linked games live at <b>username.github.io/game-repo/</b></div>
-    </div>
-    <div class="mg-sec"><h4>CABINETS <span id="mgCount" style="color:var(--dim)"></span></h4><div style="margin-bottom:12px"><button class="btn btn-p small" id="addNewBtn"><span class="i-plus"></span>ADD A LINKED CABINET</button></div><div id="mgList"></div><div class="hint" style="margin-top:9px">Drag rows (or use ▲▼) to set the featured order.</div></div>
-    <div class="mg-sec"><form id="mgForm" novalidate>
-      <div class="fhead"><span id="formTitle">ADD A CABINET</span><button type="button" class="btn-g hidden" id="fCancel">Cancel edit</button></div>
-      <div class="fprev" id="fPrev"></div>
-      <div id="fFileRow" hidden><span class="fi-size" id="fSize"></span><button type="button" class="btn btn-o small" id="fReplace"><span class="i-upload"></span>REPLACE FILE</button><button type="button" class="btn btn-o small" id="fExport"><span class="i-dl"></span>EXPORT</button></div>
-      <input id="replaceIn" type="file" accept=".html,.htm,text/html" hidden>
-      <div class="field"><label for="fTitle">TITLE *</label><input type="text" id="fTitle" maxlength="28" placeholder="e.g. Neon Breakout"><div class="err" id="titleErr"></div></div>
-      <div class="frow"><div class="field"><label for="fGenre">GENRE</label><select id="fGenre"><option>Arcade</option><option>Action</option><option>Puzzle</option><option>Word</option><option>Racing</option><option>Adventure</option><option>Casual</option><option>Strategy</option></select></div><div class="field"><label for="fYear">YEAR</label><input type="number" id="fYear" min="1990" max="2100" value="2026"></div></div>
-      <div class="field"><label for="fDesc">DESCRIPTION</label><textarea id="fDesc" maxlength="160" rows="2" placeholder="One or two punchy sentences about the game."></textarea><span class="counter" id="descCount">0/160</span></div>
-      <div class="field"><label for="fDiff">DIFFICULTY</label><div class="diffrow"><input type="range" id="fDiff" min="1" max="5" value="2"><span class="pips" id="diffPips"></span><span id="diffLbl">EASY</span></div></div>
-      <div class="field"><label id="hueLbl">COVER COLOUR</label><div id="hueRow" role="radiogroup" aria-labelledby="hueLbl"></div></div>
-      <div class="field"><label id="iconLbl">COVER ICON</label><div id="spriteRow" role="group" aria-labelledby="iconLbl"></div></div>
-      <div class="field"><label for="fUrl">GAME LINK</label><input type="text" id="fUrl" placeholder="https://username.github.io/my-game/"><div class="hint" id="urlHint"></div><div class="err" id="urlErr"></div></div>
-      <button class="btn btn-p" id="fSave" type="submit" style="width:100%"><span class="i-check"></span>ADD CABINET</button>
-    </form></div>
-    <div style="text-align:center;padding-bottom:6px"><button class="btn-g hidden" id="discardBtn">Discard draft &amp; restore published data</button></div>
-  </div>
-  <div class="publish"><div class="pstat live" id="pstat"><div class="pd"><i></i><span id="pstatTx">LIVE</span></div><small id="pstatSub">This file matches your saved data.</small></div><button class="btn btn-p small" id="dlBtn"><span class="i-dl"></span>DOWNLOAD INDEX.HTML</button></div>
-</aside>
+
 <div id="theater" hidden role="dialog" aria-modal="true" aria-label="Game player">
   <div class="th-bar"><button class="btn-g" id="thBack">◂ ARCADE</button><div class="th-title"><b id="thName"></b><span class="tag lime">EMBEDDED</span></div><div class="th-acts"><span class="tag amber" id="thShield">SHIELD ON</span><button class="icon-btn" id="thMute" title="Mute this game"><span class="i-vol"></span></button><button class="icon-btn" id="thRestart" title="Restart game"><span class="i-refresh"></span></button><button class="icon-btn" id="thFull" title="Fullscreen"><span class="i-expand"></span></button><button class="icon-btn" id="thClose" title="Close player"><span class="i-x"></span></button></div></div>
   <div class="th-stage"><iframe id="thFrame" title="Game player" sandbox="allow-scripts allow-pointer-lock allow-modals" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe><div id="thMark">© MBN ARCADE</div><div id="thLoad">LOADING CABINET…</div></div>
@@ -454,10 +413,10 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
 <div id="toasts" aria-live="polite"></div>
 <noscript><div style="position:fixed;inset:auto 0 0 0;background:#ffb43a;color:#1a1002;padding:14px;text-align:center;font-family:sans-serif;z-index:3000">Enable JavaScript to power the arcade.</div></noscript>
 <script type="application/json" id="arcade-data">
-{"settings":{"name":"MBN ARCADE","tagline":"Hand-built games that run straight in your browser. No installs, no accounts — just press start.","user":"monav26","profile":"https://github.com/MoNav26","shield":{"on":true,"ctx":true,"keys":true,"mark":true}},"games":[{"id":"gaon-banao","title":"Gaon Banao","genre":"Strategy","desc":"Pakistani isometric village builder with 10 heritage buildings, Mughal and Watercolor styles, folk soundtrack, and Urdu/English support.","year":2026,"diff":2,"hue":"amber","sprite":"bricks","url":"https://monav26.github.io/gaon-banao/","featured":true},{"id":"cozy-golf","title":"Cozy Golf","genre":"Casual","desc":"Isometric and top-down golf resort designer, tycoon sim, and playable championship golf game in a single HTML5 file.","year":2026,"diff":2,"hue":"lime","sprite":"star","url":"https://monav26.github.io/cozy-golf/"},{"id":"privateer-3d","title":"Privateer 3D","genre":"Action","desc":"3D arcade naval combat across 10 seas and 500 voyages with 6 rigging traditions, fort sieges, boarding, and dynamic weather.","year":2026,"diff":4,"hue":"cyan","sprite":"joystick","url":"https://monav26.github.io/privateer-3d/"},{"id":"boots-on-the-ground","title":"Boots on the Ground","genre":"Adventure","desc":"Archaeological field-survey and excavation sim with dual 2D top-down and 2.5D isometric diorama views across five ancient concessions.","year":2026,"diff":3,"hue":"teal","sprite":"door","url":"https://monav26.github.io/boots-on-the-ground/"},{"id":"parsec-3d","title":"Parsec 3D","genre":"Arcade","desc":"Offline 3D space-combat shooter with 42 ships, 500 missions, 10 sectors, 9 modes, and keyboard, mouse, gamepad, or touch controls.","year":2026,"diff":4,"hue":"mag","sprite":"ship","url":"https://monav26.github.io/parsec-3d/"},{"id":"mimar","title":"MIMAR","genre":"Puzzle","desc":"Web version of MIMAR hosted on GitHub Pages.","year":2026,"diff":1,"hue":"violet","sprite":"tile","url":"https://monav26.github.io/mimar/"}]}
+{"settings":{"name":"MBN ARCADE","tagline":"Hand-built games that run straight in your browser. No installs, no accounts — just press start.","user":"monav26","profile":"https://github.com/MoNav26","shield":{"on":true,"ctx":true,"keys":true,"mark":true}},"games":[{"id":"gaon-banao","title":"Gaon Banao","genre":"Strategy","desc":"Pakistani isometric village builder with 10 heritage buildings, Mughal and Watercolor styles, folk soundtrack, and Urdu/English support.","year":2026,"diff":2,"hue":"amber","sprite":"gaon-banao","url":"https://monav26.github.io/gaon-banao/","featured":true},{"id":"cozy-golf","title":"Cozy Golf","genre":"Casual","desc":"Isometric and top-down golf resort designer, tycoon sim, and playable championship golf game in a single HTML5 file.","year":2026,"diff":2,"hue":"lime","sprite":"cozy-golf","url":"https://monav26.github.io/cozy-golf/"},{"id":"privateer-3d","title":"Privateer 3D","genre":"Action","desc":"3D arcade naval combat across 10 seas and 500 voyages with 6 rigging traditions, fort sieges, boarding, and dynamic weather.","year":2026,"diff":4,"hue":"cyan","sprite":"privateer-3d","url":"https://monav26.github.io/privateer-3d/"},{"id":"boots-on-the-ground","title":"Boots on the Ground","genre":"Adventure","desc":"Archaeological field-survey and excavation sim with dual 2D top-down and 2.5D isometric diorama views across five ancient concessions.","year":2026,"diff":3,"hue":"teal","sprite":"boots-on-the-ground","url":"https://monav26.github.io/boots-on-the-ground/"},{"id":"parsec-3d","title":"Parsec 3D","genre":"Arcade","desc":"Offline 3D space-combat shooter with 42 ships, 500 missions, 10 sectors, 9 modes, and keyboard, mouse, gamepad, or touch controls.","year":2026,"diff":4,"hue":"mag","sprite":"parsec-3d","url":"https://monav26.github.io/parsec-3d/"},{"id":"mimar","title":"MIMAR","genre":"Puzzle","desc":"Interactive 2D floor planner and architectural layout studio running right in your browser.","year":2026,"diff":1,"hue":"red","sprite":"mimar","url":"https://monav26.github.io/mimar/"}]}
 </script>
 <script>
-const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+
 document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -473,31 +432,41 @@ const HUES={amber:'#ffb43a',mag:'#ff4d9d',cyan:'#3ee0ff',lime:'#a6ff4d',violet:'
 const DIFF_LBL=['','CHILL','EASY','STEADY','HARD','BRUTAL'];
 const GENRE_SPR={Arcade:'invader',Action:'ship',Puzzle:'tetromino',Word:'tile',Racing:'car',Adventure:'door',Casual:'heart',Strategy:'joystick'};
 const GENRE_CTRL={Arcade:'Arrow keys / WASD · Space to pause',Action:'Arrow keys to move · Space to fire',Puzzle:'Mouse / tap to place · R to rotate',Word:'Type letters · Enter to submit',Racing:'← → to steer · ↑ to boost',Adventure:'WASD to explore · E to interact',Casual:'Tap / click to drop and merge',Strategy:'Mouse / tap to command'};
+const LOGOS={
+  'gaon-banao':{vb:'0 0 64 64',svg:'<rect width="64" height="64" rx="14" fill="#102a42"/><path d="M12 52 L12 28 Q32 6 52 28 L52 52 Z" fill="#173854" stroke="#e5b84b" stroke-width="2.6"/><path d="M20 52 L20 33 Q32 16 44 33 L44 52 Z" fill="#fbf2de"/><path d="M25 40 Q32 25 39 40 Z" fill="#1e7b74"/><rect x="27" y="40" width="10" height="12" fill="#a6432e"/><circle cx="32" cy="17" r="2.2" fill="#f7da84"/><rect x="8" y="51" width="48" height="4" rx="2" fill="#d9a843"/>'},
+  'cozy-golf':{vb:'0 0 64 64',svg:'<rect width="64" height="64" rx="14" fill="#112119" stroke="#2d5a42" stroke-width="2"/><path d="M20 50V14l24 8-24 8" fill="#f2d16b"/><circle cx="20" cy="14" r="4" fill="#7ef2a4"/><rect x="16" y="48" width="32" height="4" rx="2" fill="#6fa882"/>'},
+  'privateer-3d':{vb:'0 0 64 64',svg:'<rect width="64" height="64" rx="14" fill="#0b1d33" stroke="#3ee0ff" stroke-opacity=".55" stroke-width="2"/><path d="M32 10v32" stroke="#e5b84b" stroke-width="2.4" stroke-linecap="round"/><path d="M20 19v21M44 21v19" stroke="#c49538" stroke-width="1.8" stroke-linecap="round"/><path d="M32 10l9 3.5-9 3.5z" fill="#ff5f5f"/><path d="M24 18q8-2 16 0-2 8 0 14-8-2-16 0 2-6 0-14z" fill="#f4ecd8"/><path d="M14 23q6-1.5 11 0-1.5 6 0 11-5.5-1.5-11 0 1.5-5 0-11z" fill="#dfd3b8"/><path d="M39 24q5.5-1.5 10 0-1.2 5.5 0 10-5-1.5-10 0 1.2-4.5 0-10z" fill="#dfd3b8"/><path d="M13 40h38l-5 9H18z" fill="#8f4b26" stroke="#e5b84b" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 50q6-4 12 0t12 0 12 0 12 0" fill="none" stroke="#3ee0ff" stroke-width="2.6" stroke-linecap="round"/><path d="M12 55q5-3 10 0t10 0 10 0 10 0" fill="none" stroke="#1e88a8" stroke-width="2" stroke-linecap="round"/>'},
+  'boots-on-the-ground':{vb:'0 0 64 64',svg:'<rect width="64" height="64" rx="10" fill="#2b3733"/><rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="#c99a3e" stroke-width="2.5"/><rect x="14" y="44" width="36" height="8" rx="1.5" fill="#c8bea6"/><path d="M19 44 C19 25 45 25 45 44 Z" fill="#e9dfc6" stroke="#4c3a22" stroke-width="1.5"/><rect x="28" y="21" width="8" height="6" fill="#c8bea6" stroke="#4c3a22" stroke-width="1.2"/><line x1="32" y1="11" x2="32" y2="21" stroke="#c99a3e" stroke-width="2.4"/><ellipse cx="32" cy="15" rx="7" ry="2.2" fill="#e8c47a"/><ellipse cx="32" cy="12" rx="4.5" ry="1.6" fill="#e8c47a"/>'},
+  'parsec-3d':{vb:'0 0 64 64',svg:'<rect width="64" height="64" rx="14" fill="#0d0b22" stroke="#ff4d9d" stroke-opacity=".6" stroke-width="2"/><ellipse cx="32" cy="34" rx="22" ry="9" transform="rotate(-18 32 34)" fill="none" stroke="#3ee0ff" stroke-opacity=".35" stroke-width="1.8"/><circle cx="15" cy="16" r="1.4" fill="#f2eee3"/><circle cx="49" cy="15" r="1.6" fill="#3ee0ff"/><circle cx="51" cy="48" r="1.3" fill="#ffb43a"/><path d="M32 10L41 34L54 44L41 42L38 49H26L23 42L10 44L23 34Z" fill="#f2eee3"/><path d="M32 10L38 35H26Z" fill="#d7d2e8"/><path d="M15 41L24 35L23 41Z" fill="#ff4d9d"/><path d="M49 41L40 35L41 41Z" fill="#ff4d9d"/><ellipse cx="32" cy="27" rx="3.4" ry="6.2" fill="#3ee0ff"/><path d="M27 49l2.5 8 2.5-8zM32 49l2.5 8 2.5-8z" fill="#ffb43a"/>'},
+  'mimar':{vb:'0 0 96 96',svg:'<rect width="96" height="96" rx="22" fill="#A63D26"/><g><path d="M20 77V27H32L46 47L60 27H72V77H61V47L46 67L31 47V77Z" transform="translate(5.40 -4.50)" fill="#6B2416"/><path d="M20 77V27H32L46 47L60 27H72V77H61V47L46 67L31 47V77Z" transform="translate(4.50 -3.75)" fill="#6B2416"/><path d="M20 77V27H32L46 47L60 27H72V77H61V47L46 67L31 47V77Z" transform="translate(3.60 -3.00)" fill="#6B2416"/><path d="M20 77V27H32L46 47L60 27H72V77H61V47L46 67L31 47V77Z" transform="translate(2.70 -2.25)" fill="#6B2416"/><path d="M20 77V27H32L46 47L60 27H72V77H61V47L46 67L31 47V77Z" transform="translate(1.80 -1.50)" fill="#6B2416"/><path d="M20 77V27H32L46 47L60 27H72V77H61V47L46 67L31 47V77Z" transform="translate(0.90 -0.75)" fill="#6B2416"/><path d="M20 77V27H32L46 47L60 27H72V77H61V47L46 67L31 47V77Z" fill="#FBF8F3"/></g>'}
+};
 const SPRITES={invader:["..1.....1..","...1...1...","..1111111..",".11.111.11.","11111111111","1.1111111.1","1.1.....1.1","...11.11..."],snake:[".11111111.","1111111111","1221111221","1111111111",".11111111.","...1111...","..11......",".11......."],bricks:["111.111.111","111.111.111","...........",".111.111.11",".111.111.11","....22.....","....22.....","..222222..."],ship:["....1....","...111...","...121...","..11211..","..11211..",".1112111.","111121111","1.11.11.1"],tetromino:["111111111","111111111","...111...","...111...","...111...","...111..."],tile:["11111111","1..22..1","1.2..2.1","1.2..2.1","1.2222.1","1.2..2.1","1.2..2.1","11111111"],car:["...11111...","..1122211..",".111111111.","11111111111","11111111111",".22.....22.",".22.....22."],door:[".111111.","11111111","11....11","11....11","11...211","11....11","11....11","11....11","11111111"],heart:[".11...11.","1111.1111","111111111","111111111",".1111111.","..11111..","...111...","....1...."],ghost:["..111111..",".11111111.","1122112211","1122112211","1111111111","1111111111","1111111111","1111111111","1.11.11.11"],star:["....1....","....1....","...111...","111111111",".1111111.","..11111..",".111.111.",".11...11.","11.....11"],joystick:["...111...","...121...","...111...","....1....","....1....",".1111111.","111111111","111111111",".1111111."]};
-function spriteSVG(key,col){const s=SPRITES[key]||SPRITES.invader,w=s[0].length,h=s.length;let r='';s.forEach((row,y)=>{for(let x=0;x<row.length;x++){const c=row[x];if(c!=='.')r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${c==='2'?'#f2eee3':col}"/>`}});return `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
+function spriteSVG(key,col){if(LOGOS[key])return `<svg viewBox="${LOGOS[key].vb}" aria-hidden="true">${LOGOS[key].svg}</svg>`;const s=SPRITES[key]||SPRITES.invader,w=s[0].length,h=s.length;let r='';s.forEach((row,y)=>{for(let x=0;x<row.length;x++){const c=row[x];if(c!=='.')r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${c==='2'?'#f2eee3':col}"/>`}});return `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
 let coverN=0;
-function coverSVG(g){const h=HUES[g.hue]||HUES.cyan,spr=SPRITES[g.sprite]||SPRITES[GENRE_SPR[g.genre]]||SPRITES.invader,rng=mulberry(hash(g.id||'x')),uid='cv'+(coverN++),W=320,H=200;
+function coverSVG(g){const h=HUES[g.hue]||HUES.cyan,custom=LOGOS[g.sprite]||LOGOS[g.id],spr=SPRITES[g.sprite]||SPRITES[GENRE_SPR[g.genre]]||SPRITES.invader,rng=mulberry(hash(g.id||'x')),uid='cv'+(coverN++),W=320,H=200;
 let stars='';for(let i=0;i<15;i++)stars+=`<rect x="${(rng()*W).toFixed(1)}" y="${(rng()*H*.62).toFixed(1)}" width="${(rng()*1.6+.6).toFixed(1)}" height="${(rng()*1.6+.6).toFixed(1)}" fill="${rng()>.75?h:'#f2eee3'}" opacity="${(.15+rng()*.5).toFixed(2)}"/>`;
 let grid='';for(let i=-6;i<=6;i++)grid+=`<line x1="${160+i*15}" y1="152" x2="${160+i*54}" y2="200"/>`;for(let k=1;k<=4;k++){const y=152+Math.pow(k/4,1.7)*48;grid+=`<line x1="0" y1="${y}" x2="320" y2="${y}"/>`}
-const cols=spr[0].length,rows=spr.length,cell=Math.min(158/cols,116/rows),ox=(320-cols*cell)/2,oy=(150-rows*cell)/2+8;let px='';
-spr.forEach((row,y)=>{for(let x=0;x<row.length;x++){const c=row[x];if(c!=='.')px+=`<rect x="${(ox+x*cell).toFixed(1)}" y="${(oy+y*cell).toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" fill="${c==='2'?'#f2eee3':h}"/>`}});
-return `<svg viewBox="0 0 320 200" shape-rendering="crispEdges" aria-hidden="true"><defs><linearGradient id="${uid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h}" stop-opacity=".26"/><stop offset="1" stop-color="#070a14" stop-opacity="0"/></linearGradient><filter id="${uid}f" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="${h}" flood-opacity=".7"/></filter><pattern id="${uid}s" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".16"/></pattern></defs><rect width="320" height="200" fill="#080b16"/><rect width="320" height="200" fill="url(#${uid}g)"/>${stars}<g stroke="${h}" stroke-opacity=".16" stroke-width="1">${grid}</g><g class="spr" filter="url(#${uid}f)">${px}</g><rect width="320" height="200" fill="url(#${uid}s)"/></svg>`}
+let art='';
+if(custom){art=`<svg x="102" y="20" width="116" height="116" viewBox="${custom.vb}">${custom.svg}</svg>`}
+else{const cols=spr[0].length,rows=spr.length,cell=Math.min(158/cols,116/rows),ox=(320-cols*cell)/2,oy=(150-rows*cell)/2+8;
+spr.forEach((row,y)=>{for(let x=0;x<row.length;x++){const c=row[x];if(c!=='.')art+=`<rect x="${(ox+x*cell).toFixed(1)}" y="${(oy+y*cell).toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" fill="${c==='2'?'#f2eee3':h}"/>`}});
+art=`<g shape-rendering="crispEdges">${art}</g>`}
+return `<svg viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="${uid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h}" stop-opacity=".26"/><stop offset="1" stop-color="#070a14" stop-opacity="0"/></linearGradient><filter id="${uid}f" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="${h}" flood-opacity=".7"/></filter><pattern id="${uid}s" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".16"/></pattern></defs><rect width="320" height="200" fill="#080b16"/><rect width="320" height="200" fill="url(#${uid}g)"/>${stars}<g stroke="${h}" stroke-opacity=".16" stroke-width="1">${grid}</g><g class="spr" filter="url(#${uid}f)">${art}</g><rect width="320" height="200" fill="url(#${uid}s)"/></svg>`}
 const IC={play:'<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>',pause:'<rect x="6" y="5" width="4" height="14" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" fill="currentColor" stroke="none"/>',ext:'<path d="M7 17L17 7M9 7h8v8"/>',sliders:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',edit:'<path d="M4 20l4-1L20 7l-3-3L5 16l-1 4z"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',check:'<path d="M5 13l4 4L19 7"/>',dl:'<path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/>',upload:'<path d="M12 15V4m0 0L7 9m5-5l5 5M5 20h14"/>',up:'<path d="M12 19V5M5 12l7-7 7 7"/>',down:'<path d="M12 5v14M5 12l7 7 7-7"/>',left:'<path d="M19 12H5M12 5l-7 7 7 7"/>',right:'<path d="M5 12h14M12 5l7 7-7 7"/>',grip:'<g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></g>',vol:'<path d="M4 10v4h4l5 4V6l-5 4H4z" fill="currentColor" stroke="none"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/>',mute:'<path d="M4 10v4h4l5 4V6l-5 4H4z" fill="currentColor" stroke="none"/><path d="M16 9l5 6M21 9l-5 6"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><g fill="currentColor" stroke="none"><circle cx="9" cy="9" r="1.4"/><circle cx="15" cy="15" r="1.4"/><circle cx="15" cy="9" r="1.4"/><circle cx="9" cy="15" r="1.4"/><circle cx="12" cy="12" r="1.4"/></g>',refresh:'<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 12v4"/>',chev:'<path d="M6 9l6 6 6-6"/>',code:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',coin:'<circle cx="12" cy="12" r="8"/><path d="M9 12h6"/>',expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
 const icon=(n,st='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${st} aria-hidden="true">${IC[n]||''}</svg>`;
 $$('[class^="i-"],[class*=" i-"]').forEach(el=>{const m=el.className.match(/i-([a-z]+)/);if(m&&IC[m[1]])el.innerHTML=icon(m[1])});
-$('.sic').innerHTML=icon('vol');$('.mic').innerHTML=icon('sliders');$('.bic').innerHTML=icon('menu');
+$('.sic').innerHTML=icon('vol');$('.bic').innerHTML=icon('menu');
 $$('[data-mini]').forEach(el=>el.innerHTML=spriteSVG(el.dataset.mini,el.dataset.mc));
 $$('[data-bulbs]').forEach(el=>{el.innerHTML=Array.from({length:+el.dataset.bulbs},(_,i)=>`<i style="animation-delay:${(i*.08).toFixed(2)}s"></i>`).join('')});
 function enc64(s){const b=new TextEncoder().encode(s);let bin='';for(let i=0;i<b.length;i+=32768)bin+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(bin)}
 function dec64(s){const bin=atob(s),b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return new TextDecoder().decode(b)}
 const fmtSize=b=>b<1024?b+' B':b<1048576?Math.round(b/1024)+' KB':(b/1048576).toFixed(1)+' MB';
-const DKEY='mbnArcadeDraftV2',SKEY='mbnArcadeSound',CKEY='mbnArcadeCoach';
-function norm(d){d.settings=Object.assign({name:'MBN ARCADE',tagline:'Hand-built browser games.',user:'mbn',profile:'https://github.com/mbn'},d.settings||{});d.settings.profile=safeHttpUrl(d.settings.profile,'https://github.com/'+slugify(d.settings.user||'mbn'));d.settings.shield=Object.assign({on:true,ctx:true,keys:true,mark:true},d.settings.shield||{});d.games=(d.games||[]).filter(g=>!g.builtin).map(g=>{g.type=g.html?'embedded':'link';return g});return d}
+const SKEY='mbnArcadeSound';
+function norm(d){d.settings=Object.assign({name:'MBN ARCADE',tagline:'Hand-built browser games.',user:'mbn',profile:'https://github.com/MoNav26'},d.settings||{});d.settings.profile=safeHttpUrl(d.settings.profile,'https://github.com/'+slugify(d.settings.user||'mbn'));d.settings.shield=Object.assign({on:true,ctx:true,keys:true,mark:true},d.settings.shield||{});d.games=(d.games||[]).filter(g=>!g.builtin).map(g=>{g.type=g.html?'embedded':'link';return g});return d}
 let baked,bakedStr;
 try{baked=norm(JSON.parse($('#arcade-data').textContent));bakedStr=JSON.stringify(baked)}catch(e){baked=norm({});bakedStr=JSON.stringify(baked)}
-let state=JSON.parse(bakedStr),draftMode=false;
-const draftRaw=LS.get(DKEY);
-if(draftRaw){try{const d=norm(JSON.parse(draftRaw));if(d.games&&d.settings){state=d;draftMode=JSON.stringify(d)!==bakedStr}}catch(e){}}
+let state=JSON.parse(bakedStr);
+
 const byId=id=>state.games.find(g=>g.id===id);
 let AC=null,master=null,soundOn=LS.get(SKEY)!=='0',lastHover=0;
 function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=soundOn?.5:0;master.connect(AC.destination)}catch(e){}}if(AC&&AC.state==='suspended')AC.resume()}
@@ -516,7 +485,7 @@ $('#heroTitle').innerHTML=name.split(' ').map(w=>`<span class="w">${[...w].map(c
 function renderMeta(){const s=state.settings,prof=safeHttpUrl(s.profile,'https://github.com/'+(s.user||'mbn'));
 if(s.name!==lastName){lastName=s.name;buildHeroTitle(!renderMeta.done);$('#logoName').textContent=s.name;$('#footerName').textContent=s.name;$('#footerName2').textContent=s.name;document.title=s.name+' — hand-built browser games'}
 $('#heroTag').textContent=s.tagline;$('#ghLink').href=prof;$('#ghLinkFoot').href=prof;
-const cw=$('#coachWho');if(cw)cw.textContent='Welcome, '+(s.user||'mbn').replace(/^./,c=>c.toUpperCase())+'.';
+
 setStat('#statGames',state.games.length);setStat('#statGenres',new Set(state.games.map(g=>g.genre)).size);
 const items=['INSERT COIN',state.games.length+' CABINETS ONLINE','NO DOWNLOADS','NO ACCOUNTS','HAND-BUILT','GITHUB PAGES','SHIELD '+(s.shield.on?'ACTIVE':'OFF'),'PRESS START'];
 const half=items.map(i=>`<span>${esc(i)} <em>◆</em></span>`).join('');$('#tickerTrack').innerHTML=half+half;renderMeta.done=true}
@@ -531,15 +500,14 @@ return `<article class="card reveal" style="--hue:${hue};--i:${i%6}" data-id="${
 function renderChips(){const counts={All:state.games.length};state.games.forEach(g=>counts[g.genre]=(counts[g.genre]||0)+1);if(filters.genre!=='All'&&!counts[filters.genre])filters.genre='All';
 $('#chips').innerHTML=Object.keys(counts).map(k=>`<button class="chip ${filters.genre===k?'on':''}" aria-pressed="${filters.genre===k}" data-g="${esc(k)}">${esc(k).toUpperCase()} <span class="n">${counts[k]}</span></button>`).join('')}
 function renderGrid(){renderChips();const l=filtered();$('#grid').innerHTML=l.map(cardHTML).join('');$('#count').textContent=l.length+' / '+state.games.length+' CABINETS';$('#empty').hidden=l.length>0;
-$('#coach').hidden=!(state.games.some(g=>g.sample)&&LS.get(CKEY)!=='1');observeReveals()}
+observeReveals()}
 function observeReveals(){if(!revealIO){$$('.reveal').forEach(el=>el.classList.add('in'));return}revealIO.disconnect();$$('.reveal:not(.in)').forEach(el=>revealIO.observe(el))}
 $('#chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;filters.genre=c.dataset.g;SFX.tick();renderGrid()});
 $('#search').addEventListener('input',debounce(e=>{filters.q=e.target.value.trim().toLowerCase();renderGrid()},120));
 $('#sortSel').addEventListener('change',e=>{filters.sort=e.target.value;SFX.tick();renderGrid()});
 $('#emptyClear').addEventListener('click',()=>{filters.q='';filters.genre='All';$('#search').value='';SFX.click();renderGrid()});
 $('#surprise').addEventListener('click',()=>{const l=filtered();if(!l.length)return toast('No cabinets to pick from.','warn');SFX.coin();openDetail(l[Math.floor(Math.random()*l.length)].id)});
-$('#coachOpen').addEventListener('click',()=>{openManager();setTimeout(()=>$('#drop').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'}),300)});
-$('#coachClose').addEventListener('click',()=>{LS.set(CKEY,'1');$('#coach').hidden=true;SFX.tick()});
+
 let tiltCard=null;
 $('#grid').addEventListener('click',e=>{const card=e.target.closest('.card');if(!card)return;const g=byId(card.dataset.id);if(!g)return;const act=e.target.closest('[data-act]')?.dataset.act;
 if(act==='play'){SFX.click();playGame(g)}else{SFX.click();openDetail(g.id)}});
@@ -557,39 +525,21 @@ function openDrawer(el){if(openEl===el)return;if(openEl)closeDrawer();openEl=el;
 function closeDrawer(){if(!openEl)return;openEl.classList.remove('open');openEl=null;$('#scrim').classList.remove('show');document.body.classList.remove('lock');drawerOpen=false;setPageInert(false);if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $('#scrim').addEventListener('click',closeDrawer);
 $('#detailClose').addEventListener('click',()=>{SFX.tick();closeDrawer()});
-$('#mgClose').addEventListener('click',()=>{SFX.tick();closeDrawer()});
 function openDetail(id){const g=byId(id);if(!g)return;const hue=HUES[g.hue]||HUES.cyan,emb=g.type==='embedded';
 const badges=(emb?'<span class="tag lime">PLAYS HERE</span> ':'')+(g.sample?'<span class="tag blue">SAMPLE</span> ':'')+(g.featured?'<span class="tag amber">★ FEATURED</span>':'');
 const playLabel=emb?'PLAY IN THE ARCADE':g.sample?'ADD YOUR REAL LINK':'PLAY ON GITHUB PAGES';
-$('#detailBody').innerHTML=`<div class="dcover">${coverSVG(g)}</div><div>${badges}</div><h2 style="color:${hue}">${esc(g.title)}</h2><p class="ddesc">${esc(g.desc)}</p><div class="meta"><div><label>GENRE</label><b>${esc(g.genre)}</b></div><div><label>YEAR</label><b>${esc(g.year)}</b></div><div><label>DIFFICULTY</label><b>${DIFF_LBL[g.diff]}</b><div style="margin-top:6px">${pipsHTML(g.diff,hue)}</div></div><div><label>HOST</label><b>${emb?'Inside this file':'GitHub Pages'}</b></div></div><div class="ctrlbox"><label>CONTROLS</label>${esc(emb?'Uses its own controls — see the game.':GENRE_CTRL[g.genre]||'Mouse / tap / keyboard')}</div>${g.sample?'<div class="notice"><b>This is a sample cabinet.</b> Point it at your real game in the Back Office — paste your GitHub Pages link and it goes live.</div>':''}<div class="urlrow"><code>${esc(emb?(g.fileName||'embedded.html')+' · '+fmtSize(g.size||0):g.url)}</code>${emb?`<button class="icon-btn small" id="dDl" aria-label="Download original file">${icon('dl')}</button>`:`<button class="icon-btn small" id="dCopy" aria-label="Copy link">${icon('copy')}</button>`}</div><div class="dacts"><button class="btn ${g.sample?'btn-o':'btn-p'}" id="dPlay">${playLabel} ${emb||g.sample?'':icon('ext')}</button><button class="btn btn-o" id="dEdit">${icon('edit')} EDIT</button></div>`;
+let editBtn='';
+$('#detailBody').innerHTML=`<div class="dcover">${coverSVG(g)}</div><div>${badges}</div><h2 style="color:${hue}">${esc(g.title)}</h2><p class="ddesc">${esc(g.desc)}</p><div class="meta"><div><label>GENRE</label><b>${esc(g.genre)}</b></div><div><label>YEAR</label><b>${esc(g.year)}</b></div><div><label>DIFFICULTY</label><b>${DIFF_LBL[g.diff]}</b><div style="margin-top:6px">${pipsHTML(g.diff,hue)}</div></div><div><label>HOST</label><b>${emb?'Inside this file':'GitHub Pages'}</b></div></div><div class="ctrlbox"><label>CONTROLS</label>${esc(emb?'Uses its own controls — see the game.':GENRE_CTRL[g.genre]||'Mouse / tap / keyboard')}</div>${g.sample?'<div class="notice"><b>This is a sample cabinet.</b> Point it at your real game in the Back Office — paste your GitHub Pages link and it goes live.</div>':''}<div class="urlrow"><code>${esc(emb?(g.fileName||'embedded.html')+' · '+fmtSize(g.size||0):g.url)}</code>${emb?`<button class="icon-btn small" id="dDl" aria-label="Download original file">${icon('dl')}</button>`:`<button class="icon-btn small" id="dCopy" aria-label="Copy link">${icon('copy')}</button>`}</div><div class="dacts"><button class="btn ${g.sample?'btn-o':'btn-p'}" id="dPlay">${playLabel} ${emb||g.sample?'':icon('ext')}</button>${editBtn}</div>`;
 const cp=$('#dCopy');if(cp)cp.addEventListener('click',()=>copyText(g.url));const dd=$('#dDl');if(dd)dd.addEventListener('click',()=>exportGame(g));
-$('#dPlay').addEventListener('click',()=>{SFX.click();if(g.sample){openManager();fillForm(g)}else playGame(g)});
-$('#dEdit').addEventListener('click',()=>{SFX.click();openManager();fillForm(g)});openDrawer($('#detail'))}
+$('#dPlay').addEventListener('click',()=>{SFX.click();playGame(g)});
+openDrawer($('#detail'))}
 function copyText(txt){const done=()=>{SFX.tick();toast('Link copied to clipboard.','success')};
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(fb);else fb();
 function fb(){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done()}catch(e){toast('Could not copy — long-press the link instead.','warn')}}}
 function exportGame(g){try{const blob=new Blob([dec64(g.html)],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=g.fileName||slugify(g.title)+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);SFX.tick();toast('Original game file downloaded.','success')}catch(e){toast('Could not export this game.','danger')}}
-function openManager(){syncSettingsFields();syncShieldUI();renderMgList();weightSync();statusSync();openDrawer($('#manager'))}
-$('#managerBtn').addEventListener('click',()=>{SFX.click();openManager()});
-$('#mmManager').addEventListener('click',()=>{closeMenu();SFX.click();openManager()});
-$('#draftChip').addEventListener('click',()=>{SFX.click();openManager()});
-
-let saveBlocked=false,lastSaveWarn=0;
-function saveDraft(quiet){const ser=JSON.stringify(state);let ok=true;try{ok=LS.set(DKEY,ser)!==false}catch(e){ok=false}draftMode=ser!==bakedStr;saveBlocked=!ok&&draftMode;
-if(saveBlocked&&!quiet){const n=performance.now();if(n-lastSaveWarn>8000){lastSaveWarn=n;toast('This library is too big to save in this browser — use DOWNLOAD INDEX.HTML to keep it.','danger',{label:'DOWNLOAD',fn:downloadIndex})}}
-statusSync();renderMeta();return !saveBlocked}
-function statusSync(){$('#draftChip').classList.toggle('show',draftMode);$('#pstat').className='pstat '+(draftMode?'draft':'live');$('#pstatTx').textContent=saveBlocked?'TOO BIG TO SAVE':draftMode?'DRAFT — NOT PUBLISHED':'LIVE';$('#pstatSub').textContent=saveBlocked?'Too large for browser storage — download index.html to keep it.':draftMode?'Download, then upload to your GitHub repo.':'This file matches your saved data.';$('#discardBtn').classList.toggle('hidden',!draftMode)}
-function syncSettingsFields(){$('#setName').value=state.settings.name;$('#setTag').value=state.settings.tagline;$('#setUser').value=state.settings.user;$('#setProfile').value=state.settings.profile}
-function applySettings(){state.settings.name=$('#setName').value.trim()||'MBN ARCADE';state.settings.tagline=$('#setTag').value.trim();state.settings.user=slugify($('#setUser').value||'mbn');state.settings.profile=safeHttpUrl($('#setProfile').value,'https://github.com/'+state.settings.user);saveDraft()}
-const settingsApply=debounce(applySettings,250);
-['setName','setTag','setUser','setProfile'].forEach(id=>$('#'+id).addEventListener('input',settingsApply));
-$('#applyUser').addEventListener('click',()=>{applySettings();const u=state.settings.user;let n=0;state.games.forEach(g=>{if(g.sample&&g.url.includes('.github.io')){g.url=g.url.replace(/https:\/\/[^/]+\.github\.io/,'https://'+u+'.github.io');n++}});
-if(n){saveDraft();renderGrid();renderMgList();SFX.bonus();toast(n+' sample link'+(n>1?'s':'')+' now point at '+u+'.github.io','success')}else toast('No sample links to update.','info')});
-function syncShieldUI(){const sh=state.settings.shield;$('#shOn').checked=sh.on;$('#shCtx').checked=sh.ctx;$('#shKeys').checked=sh.keys;$('#shMark').checked=sh.mark}
 function applyShield(){const sh=state.settings.shield;document.body.classList.toggle('shielded',sh.on&&sh.ctx);
 const f=$('#shieldFoot');f.textContent='SHIELD '+(sh.on?'ON':'OFF');f.className='tag '+(sh.on?'lime':'blue');
 const t=$('#thShield');t.textContent='SHIELD '+(sh.on?'ON':'OFF');t.className='tag '+(sh.on?'lime':'blue');$('#thMark').hidden=!(sh.on&&sh.mark);$('#thMark').textContent='© '+(state.settings.name||'MBN ARCADE');renderMeta()}
-[['shOn','on'],['shCtx','ctx'],['shKeys','keys'],['shMark','mark']].forEach(([id,k])=>$('#'+id).addEventListener('change',e=>{state.settings.shield[k]=e.target.checked;saveDraft();applyShield();SFX.tick()}));
 const editable=t=>t&&t.closest&&t.closest('input,textarea,select,[contenteditable]');
 let shNoteAt=0;
 function shNote(){const n=performance.now();if(n-shNoteAt>4000){shNoteAt=n;toast('Shield blocked that shortcut.','info')}}
@@ -598,85 +548,7 @@ document.addEventListener('dragstart',e=>{const sh=state.settings.shield;if(sh.o
 document.addEventListener('selectstart',e=>{const sh=state.settings.shield;if(sh.on&&sh.ctx&&!editable(e.target))e.preventDefault()},true);
 document.addEventListener('keydown',e=>{const sh=state.settings.shield;if(!sh.on||!sh.keys||editable(e.target))return;const k=(e.key||'').toLowerCase(),mod=e.ctrlKey||e.metaKey;
 if(e.key==='F12'||(mod&&!e.shiftKey&&['s','u','p','c','x'].includes(k))||(mod&&e.shiftKey&&['i','j','c'].includes(k))){e.preventDefault();e.stopPropagation();shNote()}},true);
-function weightSync(){const total=state.games.reduce((a,g)=>a+(g.html?g.html.length:0),0),cap=4718592;
-$('#weightTx').textContent=fmtSize(total)+' of '+fmtSize(cap)+' browser-save limit';const bar=$('#weightBar');bar.style.width=clamp(total/cap*100,0,100)+'%';
-bar.style.background=total>cap?'var(--red)':total>cap*.6?'linear-gradient(90deg,var(--amber),var(--mag))':'linear-gradient(90deg,var(--lime),var(--cyan))'}
-const MAXF=Math.round(3.2*1048576);
-async function ingest(files){const list=Array.from(files).filter(f=>/\.html?$/i.test(f.name)||f.type==='text/html');
-if(!list.length){toast('Choose .html game files.','warn');return}
-const added=[];
-for(const f of list){if(f.size>MAXF){toast('"'+f.name+'" is over 3.2 MB — skipped. Keep games single-file and lean.','danger');continue}
-let text;try{text=await f.text()}catch(e){toast('Could not read '+f.name,'danger');continue}
-if(!text.trim()){toast(f.name+' is empty — skipped.','warn');continue}
-const title=(f.name.replace(/\.html?$/i,'').replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase()).trim()||'My Game').slice(0,28);
-const g={id:slugify(title)+'-'+Math.random().toString(36).slice(2,6),title,genre:'Arcade',desc:'Uploaded HTML game — plays inside the arcade.',year:2026,diff:2,hue:Object.keys(HUES)[Math.floor(Math.random()*8)],sprite:'invader',type:'embedded',html:enc64(text),size:f.size,fileName:f.name,url:''};
-state.games.push(g);added.push(g)}
-if(added.length){if(!saveDraft()){state.games.splice(state.games.length-added.length,added.length);saveDraft(true);renderGrid();renderMgList();weightSync();toast('Too big to save in this browser — game not added. Keep embedded games under about 3.2 MB, or host them as separate Pages links.','danger');return}
-renderGrid();renderMgList();weightSync();SFX.bonus();toast(added.length+' game'+(added.length>1?'s':'')+' uploaded — press Play to test.','success');
-if(added.length===1){fillForm(added[0]);$('#mgForm').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
-if(added.some(g=>g.size>1048576))toast('Large game embedded — the page may load slower. Host big games as separate Pages links.','warn')}}
-$('#drop').addEventListener('click',()=>$('#fileIn').click());
-$('#drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#fileIn').click()}});
-$('#fileIn').addEventListener('change',e=>{ingest(e.target.files);e.target.value=''});
-['dragenter','dragover'].forEach(ev=>$('#drop').addEventListener(ev,e=>{e.preventDefault();$('#drop').classList.add('over')}));
-['dragleave','drop'].forEach(ev=>$('#drop').addEventListener(ev,e=>{e.preventDefault();$('#drop').classList.remove('over')}));
-$('#drop').addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files.length)ingest(e.dataTransfer.files)});
-function renderMgList(){$('#mgCount').textContent='· '+state.games.length;
-$('#mgList').innerHTML=state.games.map((g,i)=>`<div class="mg-row" draggable="true" data-id="${esc(g.id)}"><span class="mg-grip" title="Drag to reorder">${icon('grip')}</span><span class="mg-mini">${spriteSVG(g.sprite||GENRE_SPR[g.genre],HUES[g.hue]||HUES.cyan)}</span><div class="mg-info"><b>${esc(g.title)}</b><span>${esc(g.genre)} · ${esc(g.year)}${g.sample?' · sample':''}${g.type==='embedded'?' · '+fmtSize(g.size||0):''}</span></div><div class="mg-btns"><button class="icon-btn small" data-mg="up" ${i===0?'disabled':''} aria-label="Move up">${icon('up')}</button><button class="icon-btn small" data-mg="down" ${i===state.games.length-1?'disabled':''} aria-label="Move down">${icon('down')}</button><button class="icon-btn small" data-mg="edit" aria-label="Edit">${icon('edit')}</button><button class="icon-btn small" data-mg="del" aria-label="Delete">${icon('trash')}</button></div></div>`).join('')}
-function moveGame(id,dir){const i=state.games.findIndex(g=>g.id===id),j=i+dir;if(i<0||j<0||j>=state.games.length)return;const[g]=state.games.splice(i,1);state.games.splice(j,0,g);saveDraft();renderMgList();renderGrid();SFX.tick()}
-function removeGame(id){const i=state.games.findIndex(g=>g.id===id);if(i<0)return;const g=state.games[i];state.games.splice(i,1);saveDraft();renderMgList();renderGrid();weightSync();if(editingId===id)resetForm();SFX.pause();
-toast('Removed “'+g.title+'”','warn',{label:'UNDO',fn(){state.games.splice(Math.min(i,state.games.length),0,g);saveDraft();renderMgList();renderGrid();weightSync();SFX.undo();toast('Restored “'+g.title+'”','success')}})}
-$('#mgList').addEventListener('click',e=>{const b=e.target.closest('[data-mg]');if(!b)return;const id=e.target.closest('.mg-row').dataset.id;
-if(b.dataset.mg==='up')moveGame(id,-1);else if(b.dataset.mg==='down')moveGame(id,1);else if(b.dataset.mg==='edit'){SFX.click();fillForm(byId(id));$('#mgForm').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}else if(b.dataset.mg==='del')removeGame(id)});
-let dragId=null;
-$('#mgList').addEventListener('dragstart',e=>{const row=e.target.closest('.mg-row');if(!row||e.target.closest('button')){e.preventDefault();return}dragId=row.dataset.id;row.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(x){}});
-$('#mgList').addEventListener('dragover',e=>{e.preventDefault();const row=e.target.closest('.mg-row');$$('.mg-row.drop-hint').forEach(r=>r.classList.remove('drop-hint'));if(row&&row.dataset.id!==dragId)row.classList.add('drop-hint')});
-$('#mgList').addEventListener('drop',e=>{e.preventDefault();const row=e.target.closest('.mg-row');if(!row||!dragId||row.dataset.id===dragId)return;const from=state.games.findIndex(g=>g.id===dragId),to=state.games.findIndex(g=>g.id===row.dataset.id);if(from<0||to<0)return;const[g]=state.games.splice(from,1);state.games.splice(to,0,g);saveDraft();renderMgList();renderGrid();SFX.tick()});
-$('#mgList').addEventListener('dragend',()=>{dragId=null;$$('.mg-row').forEach(r=>r.classList.remove('dragging','drop-hint'))});
-let editingId=null,formHue='cyan',formSprite='invader',urlTouched=false;
-$('#hueRow').innerHTML=Object.keys(HUES).map(k=>`<label class="swatch" title="${k}" style="--sw:${HUES[k]}"><input type="radio" name="fHue" value="${k}" aria-label="${k}"><i></i></label>`).join('');
-$('#spriteRow').innerHTML=Object.keys(SPRITES).map(k=>`<button type="button" class="sprbtn" data-spr="${k}" title="${k}" aria-label="${k}" aria-pressed="false">${spriteSVG(k,'currentColor')}</button>`).join('');
-$('#hueRow').addEventListener('change',e=>{formHue=e.target.value;formPreview()});
-$('#spriteRow').addEventListener('click',e=>{const b=e.target.closest('.sprbtn');if(!b)return;formSprite=b.dataset.spr;syncSpriteBtns();formPreview();SFX.tick()});
-function syncSpriteBtns(){$$('.sprbtn').forEach(b=>{const on=b.dataset.spr===formSprite;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-function syncDiff(){const d=+$('#fDiff').value;$('#diffLbl').textContent=DIFF_LBL[d];$('#diffPips').innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=d?'on':''}" style="--hue:var(--amber)"></i>`).join('')}
-function tempGame(){return{id:editingId||'preview-'+($('#fTitle').value||'new'),title:$('#fTitle').value||'New Cabinet',genre:$('#fGenre').value,hue:formHue,sprite:formSprite}}
-const formPreview=debounce(()=>{$('#fPrev').innerHTML=coverSVG(tempGame());$('#descCount').textContent=$('#fDesc').value.length+'/160';const u=$('#fUrl').value.trim();$('#urlHint').innerHTML=$('#fUrl').disabled?'':(u?'Opens: <b>'+esc(u)+'</b>':'')},100);
-$('#fDiff').addEventListener('input',()=>{syncDiff();formPreview()});
-['fTitle','fGenre','fDesc','fYear'].forEach(id=>$('#'+id).addEventListener('input',()=>{if(id==='fTitle'&&!urlTouched&&!editingId)$('#fUrl').value='https://'+state.settings.user+'.github.io/'+slugify($('#fTitle').value)+'/';if(id==='fGenre'&&!editingId){formSprite=GENRE_SPR[$('#fGenre').value]||'invader';syncSpriteBtns()}formPreview()}));
-$('#fUrl').addEventListener('input',()=>{urlTouched=true;formPreview()});
-function resetForm(){editingId=null;$('#mgForm').reset();$('#fYear').value=2026;$('#fDiff').value=2;formHue=Object.keys(HUES)[Math.floor(Math.random()*8)];formSprite='invader';urlTouched=false;
-$('#fUrl').disabled=false;$('#fFileRow').hidden=true;$('#formTitle').textContent='ADD A CABINET';$('#fSave').innerHTML=icon('check')+'ADD CABINET';$('#fCancel').classList.add('hidden');$('#titleErr').textContent='';$('#urlErr').textContent='';
-const r=$(`#hueRow input[value="${formHue}"]`);if(r)r.checked=true;syncSpriteBtns();syncDiff();$('#fUrl').value='https://'+state.settings.user+'.github.io/'+slugify($('#fTitle').value||'my-game')+'/';formPreview()}
-function fillForm(g){if(!g)return;editingId=g.id;$('#fTitle').value=g.title;$('#fGenre').value=g.genre;$('#fDesc').value=g.desc;$('#fYear').value=g.year;$('#fDiff').value=g.diff;formHue=g.hue;formSprite=g.sprite||GENRE_SPR[g.genre];urlTouched=true;
-const emb=g.type==='embedded';$('#fUrl').value=emb?'':g.url;$('#fUrl').disabled=emb;$('#fFileRow').hidden=!emb;
-if(emb){$('#fSize').textContent=(g.fileName||'game.html')+' · '+fmtSize(g.size||0);$('#urlHint').innerHTML='This game is <b>embedded inside index.html</b> and plays in the arcade player.'}
-$('#formTitle').textContent='EDIT: '+g.title.toUpperCase();$('#fSave').innerHTML=icon('check')+'SAVE CHANGES';$('#fCancel').classList.remove('hidden');$('#titleErr').textContent='';$('#urlErr').textContent='';
-const r=$(`#hueRow input[value="${formHue}"]`);if(r)r.checked=true;syncSpriteBtns();syncDiff();formPreview()}
-$('#fCancel').addEventListener('click',()=>{SFX.tick();resetForm()});
-$('#addNewBtn').addEventListener('click',()=>{SFX.click();resetForm();$('#mgForm').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});setTimeout(()=>$('#fTitle').focus(),400)});
-$('#fReplace').addEventListener('click',()=>$('#replaceIn').click());
-$('#replaceIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';const g=byId(editingId);if(!f||!g)return;
-if(f.size>MAXF){toast('File is over 3.2 MB — skipped.','danger');return}
-try{const text=await f.text();const old={html:g.html,size:g.size,fileName:g.fileName};g.html=enc64(text);g.size=f.size;g.fileName=f.name;if(!saveDraft()){Object.assign(g,old);saveDraft(true);renderMgList();weightSync();toast('That file is too big to save in this browser.','danger');return}renderMgList();weightSync();fillForm(g);SFX.bonus();toast('Replaced with '+f.name,'success')}catch(err){toast('Could not read that file.','danger')}});
-$('#fExport').addEventListener('click',()=>{const g=byId(editingId);if(g)exportGame(g)});
-$('#mgForm').addEventListener('submit',e=>{e.preventDefault();const title=$('#fTitle').value.trim(),url=$('#fUrl').value.trim(),year=clamp(parseInt($('#fYear').value)||2026,1990,2100);
-let ok=true;$('#titleErr').textContent='';$('#urlErr').textContent='';if(!title){$('#titleErr').textContent='Give the cabinet a title.';ok=false}
-const cur=editingId?byId(editingId):null,isEmb=cur&&cur.type==='embedded';
-if(!isEmb&&!/^https?:\/\/.+\..+/.test(url)){$('#urlErr').textContent='Enter a full link, e.g. https://username.github.io/my-game/';ok=false}
-if(!ok){SFX.pause();return}
-if(cur){const oldUrl=(baked.games.find(x=>x.id===cur.id)||{}).url;const wasSample=cur.sample;
-Object.assign(cur,{title,genre:$('#fGenre').value,desc:$('#fDesc').value.trim(),year,diff:+$('#fDiff').value,hue:formHue,sprite:formSprite});
-if(!isEmb)cur.url=url;if(wasSample&&url!==oldUrl)cur.sample=false;
-saveDraft();renderGrid();renderMgList();SFX.bonus();toast('Saved “'+title+'”'+(wasSample&&!cur.sample?' — now live-linked.':'.'),'success');resetForm()}
-else{state.games.push({id:slugify(title)+'-'+Math.random().toString(36).slice(2,6),title,genre:$('#fGenre').value,desc:$('#fDesc').value.trim()||'A hand-built browser game.',year,diff:+$('#fDiff').value,hue:formHue,sprite:formSprite,url,type:'link'});
-saveDraft();renderGrid();renderMgList();SFX.bonus();toast('Added “'+title+'” to the arcade.','success');resetForm()}});
-const DATA_RE=/(<script type="application\/json" id="arcade-data">)[\s\S]*?(<\/script>)/;
-function downloadIndex(){try{applySettings();const json=JSON.stringify(state).replace(/</g,'\\u003c');const html=PRISTINE.replace(DATA_RE,(m,a,b)=>a+'\n'+json+'\n'+b);
-const blob=new Blob([html],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-SFX.bonus();toast('Downloaded index.html — upload it to your GitHub repo to publish.','success')}catch(err){toast('Download failed in this browser. Try Chrome or Edge.','danger')}}
-$('#dlBtn').addEventListener('click',downloadIndex);
-$('#discardBtn').addEventListener('click',()=>{LS.del(DKEY);state=JSON.parse(bakedStr);draftMode=false;lastName='';renderMeta();renderGrid();renderMgList();weightSync();syncSettingsFields();syncShieldUI();applyShield();resetForm();statusSync();SFX.undo();toast('Draft discarded — restored the published data.','info')});
+
 /* ---- THEATER (uploaded games) ---- */
 let thGame=null,thMuted=false,thTimer=null;
 function gameBridge(){const sh=state.settings.shield;return `<script>(function(){var SH=${JSON.stringify({ctx:sh.on&&sh.ctx,keys:sh.on&&sh.keys})};try{localStorage.setItem('__mbn_t','1');localStorage.removeItem('__mbn_t')}catch(e){var mk=function(){var s={};return{getItem:function(k){return k in s?s[k]:null},setItem:function(k,v){s[k]=String(v)},removeItem:function(k){delete s[k]},clear:function(){s={}},key:function(i){return Object.keys(s)[i]||null},get length(){return Object.keys(s).length}}};try{Object.defineProperty(window,'localStorage',{value:mk(),configurable:true});Object.defineProperty(window,'sessionStorage',{value:mk(),configurable:true})}catch(e2){}}var ctxs=[];var AC=window.AudioContext||window.webkitAudioContext;if(AC){var W=function(){var c=arguments.length?new AC(arguments[0]):new AC();ctxs.push(c);return c};W.prototype=AC.prototype;window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W}var muted=false;function media(m){try{document.querySelectorAll('audio,video').forEach(function(el){el.muted=m})}catch(e){}}addEventListener('message',function(e){var d=e.data;if(d&&d.t==='mbn-mute'){muted=d.on;media(d.on);ctxs.forEach(function(c){try{d.on?c.suspend():c.resume()}catch(x){}})}});try{new MutationObserver(function(){if(muted)media(true)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}function ed(t){return t&&t.closest&&t.closest('input,textarea,select,[contenteditable]')}if(SH.ctx){document.addEventListener('contextmenu',function(e){if(!ed(e.target))e.preventDefault()},true);document.addEventListener('dragstart',function(e){if(!ed(e.target))e.preventDefault()},true);document.addEventListener('selectstart',function(e){if(!ed(e.target))e.preventDefault()},true);var st=document.createElement('style');st.textContent='*{-webkit-user-select:none!important;user-select:none!important}input,textarea,[contenteditable]{-webkit-user-select:text!important;user-select:text!important}';document.documentElement.appendChild(st)}if(SH.keys){document.addEventListener('keydown',function(e){if(ed(e.target))return;var k=(e.key||'').toLowerCase(),mod=e.ctrlKey||e.metaKey;if(e.key==='F12'||(mod&&!e.shiftKey&&['s','u','p','c','x'].indexOf(k)>-1)||(mod&&e.shiftKey&&['i','j','c'].indexOf(k)>-1)){e.preventDefault();e.stopPropagation()}},true)}try{parent.postMessage({t:'mbn-ready'},'*')}catch(e){}})();<\/script>`}
@@ -731,7 +603,7 @@ function closeMenu(){$('#mobileMenu').classList.remove('open');$('#burger').setA
 $('#burger').addEventListener('click',()=>{const open=$('#mobileMenu').classList.toggle('open');$('#burger').setAttribute('aria-expanded',open);SFX.tick()});
 $$('#mobileMenu a').forEach(a=>a.addEventListener('click',closeMenu));
 addEventListener('resize',()=>{if(innerWidth>860)closeMenu()});
-lastName='';renderMeta();renderGrid();renderMgList();weightSync();syncSettingsFields();syncShieldUI();resetForm();statusSync();applyShield();
+lastName='';renderMeta();renderGrid();applyShield();
 sizeStars();if(RM)drawStars(1,0);else startStars();observeReveals();
 </script>
 </body>
