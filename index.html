@@ -181,14 +181,10 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;o
 .foot-tip:hover{background:rgba(255,180,58,.22);border-color:var(--amber);color:var(--ink)!important;transform:translateY(-1px)}
 .foot-hire{background:rgba(62,224,255,.1);border:1px solid rgba(62,224,255,.4);color:var(--cyan)!important}
 .foot-hire:hover{background:rgba(62,224,255,.2);border-color:var(--cyan);color:var(--ink)!important;transform:translateY(-1px)}
-.dsup{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.78rem;color:var(--dim)}
-.dsup a{color:var(--cyan);font-weight:600}
-.dsup a.dtip{color:var(--amber)}
-.dsup a:hover{text-decoration:underline}
 .coinline{background:none;border:none;padding:4px 6px;font-family:var(--pix);font-size:.44rem;color:var(--mag);animation:blink 1.4s steps(2) infinite;transition:color .12s,transform .08s}
 .coinline:hover{color:var(--amber);animation:none;opacity:1}
 .coinline:active{transform:scale(.94)}
-#scrim{position:fixed;inset:0;z-index:1400;background:rgba(4,6,12,.66);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
+#scrim{position:fixed;inset:0;z-index:1400;background:rgba(4,6,12,.74);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .26s}
 #scrim.show{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;z-index:1500;width:min(440px,100%);background:linear-gradient(180deg,#101731,#0b0f20);border-left:1px solid var(--line2);box-shadow:-30px 0 80px rgba(0,0,0,.6);transform:translateX(105%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s;display:flex;flex-direction:column}
 .drawer.open{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
@@ -196,22 +192,137 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;o
 .dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;padding-top:calc(16px + env(safe-area-inset-top));border-bottom:1px solid var(--line)}
 .dhead h3{font-family:var(--disp);font-weight:400;font-size:1rem;color:var(--amber)}
 .dbody{flex:1;overflow-y:auto;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
-.dcover{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--line2);margin-bottom:16px;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--hue,var(--cyan)) 22%,#080b16),#080b16 78%)}
-.dcover svg{width:100%;height:100%}
-#detailBody h2{font-family:var(--disp);font-weight:400;font-size:1.3rem;margin:10px 0 8px}
-#detailBody .ddesc{color:var(--mut);font-size:.92rem;margin-bottom:16px}
-.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.meta div{border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:10px 12px}
-.meta label{display:block;font-family:var(--pix);font-size:.42rem;color:var(--dim);letter-spacing:1px;margin-bottom:6px}
-.meta b{font-weight:500;font-size:.88rem}
-.ctrlbox{border:1px dashed var(--line2);border-radius:10px;padding:11px 13px;font-size:.82rem;color:var(--cyan);margin-bottom:14px}
-.ctrlbox label{display:block;font-family:var(--pix);font-size:.42rem;color:var(--dim);margin-bottom:6px}
-.urlrow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:9px 11px;margin-bottom:16px}
-.urlrow code{flex:1;font-size:.78rem;color:var(--teal);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.notice{border:1px solid rgba(110,168,255,.45);background:rgba(110,168,255,.08);border-radius:11px;padding:12px 14px;font-size:.84rem;margin-bottom:16px}
+/* Centered Arcade Cabinet Modal */
+.cab-modal{
+  --hue:var(--cyan);
+  position:fixed;top:50%;left:50%;z-index:1500;
+  width:min(490px,calc(100vw - 24px));
+  max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;
+  border-radius:22px 22px 16px 16px;
+  background:linear-gradient(180deg,#18203d 0%,#10162c 24%,#0b0f20 100%);
+  border:3px solid color-mix(in srgb,var(--hue) 75%,#2b3863);
+  box-shadow:
+    0 28px 80px rgba(0,0,0,.8),
+    0 0 0 2px #070912,
+    0 0 38px color-mix(in srgb,var(--hue) 34%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.14);
+  transform:translate(-50%,-50%) scale(.92);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:transform .28s cubic-bezier(.2,.85,.25,1.08),opacity .22s ease,visibility 0s .28s;
+  overflow:hidden;
+}
+.cab-modal.open{
+  transform:translate(-50%,-50%) scale(1);
+  opacity:1;visibility:visible;pointer-events:auto;
+  transition:transform .28s cubic-bezier(.2,.85,.25,1.08),opacity .22s ease;
+}
+.cab-marq{
+  flex:none;position:relative;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 16px 12px;
+  background:
+    radial-gradient(ellipse 90% 120% at 50% 0%,color-mix(in srgb,var(--hue) 28%,transparent),transparent 72%),
+    linear-gradient(180deg,#202a4e 0%,#121830 100%);
+  border-bottom:2px solid color-mix(in srgb,var(--hue) 50%,#243052);
+  box-shadow:inset 0 -8px 18px rgba(0,0,0,.45);
+}
+.cab-marq::before{
+  content:"";position:absolute;top:0;left:16px;right:16px;height:3px;border-radius:0 0 4px 4px;
+  background:linear-gradient(90deg,transparent,var(--hue),var(--amber),var(--hue),transparent);
+  box-shadow:0 0 12px var(--hue);
+}
+.cab-vents{display:flex;flex-direction:column;gap:3px;opacity:.45;flex:none}
+.cab-vents i{display:block;width:16px;height:2px;border-radius:2px;background:#070912;box-shadow:0 1px 0 rgba(255,255,255,.16)}
+.cab-mtitle{flex:1;min-width:0;text-align:center}
+.cab-mtitle h2{
+  font-family:var(--disp);font-weight:400;font-size:clamp(1.08rem,3.4vw,1.38rem);line-height:1.05;
+  color:var(--ink);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 0 16px color-mix(in srgb,var(--hue) 70%,transparent),0 2px 0 rgba(0,0,0,.6);
+}
+.cab-msub{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:5px;font-family:var(--pix);font-size:.4rem;color:var(--mut);letter-spacing:.6px;flex-wrap:wrap}
+.cab-msub .g{color:var(--hue)}
+.cab-msub .v{display:inline-flex;align-items:center;gap:3px}
+.cab-msub .v svg{width:10px;height:10px;color:var(--hue)}
+.cab-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 15px 14px;display:flex;flex-direction:column;gap:12px}
+/* Recessed CRT Monitor */
+.cab-bezel{
+  position:relative;padding:9px;border-radius:16px;
+  background:linear-gradient(145deg,#1d2338,#090c16 65%,#141a2d);
+  border:1.5px solid #2a3454;
+  box-shadow:inset 0 6px 18px rgba(0,0,0,.85),0 6px 20px rgba(0,0,0,.5);
+}
+.cab-crt{
+  position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;
+  border:2px solid #05070e;
+  background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--hue) 22%,#080b16),#060812 80%);
+  box-shadow:inset 0 0 28px rgba(0,0,0,.85),0 0 18px color-mix(in srgb,var(--hue) 24%,transparent);
+}
+.cab-crt svg{position:relative;z-index:1;width:100%;height:100%}
+.cab-crt::after{
+  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:10px;
+  background:
+    radial-gradient(ellipse 85% 45% at 50% -10%,rgba(255,255,255,.14),transparent 60%),
+    radial-gradient(ellipse 100% 100% at 50% 50%,transparent 62%,rgba(0,0,0,.52) 100%);
+  box-shadow:inset 0 0 18px rgba(0,0,0,.7);
+}
+.cab-crt .badges{position:absolute;top:8px;left:8px;z-index:5}
+/* Angled Arcade Control Deck */
+.cab-deck{
+  position:relative;padding:11px 13px;border-radius:13px;
+  background:linear-gradient(180deg,#1a2240 0%,#10162c 100%);
+  border:1px solid #2b3860;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 6px 14px rgba(0,0,0,.45);
+}
+.cab-deck-top{display:flex;align-items:center;gap:12px}
+.cab-joy{
+  flex:none;display:flex;align-items:center;gap:10px;
+  padding:6px 10px;border-radius:10px;background:#0a0e1d;border:1px solid #202a4a;
+}
+.joy-stick{position:relative;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a3558,#070912);border:1.5px solid #2e3b63;display:grid;place-items:center}
+.joy-stick::after{content:"";width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,var(--hue) 42%,color-mix(in srgb,var(--hue) 45%,#000) 100%);box-shadow:0 2px 6px rgba(0,0,0,.7),0 0 8px color-mix(in srgb,var(--hue) 60%,transparent)}
+.joy-btns{display:flex;gap:5px}
+.joy-btns i{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe4a3,var(--amber) 55%,#9e5e08);box-shadow:0 2px 0 #4d2c02,0 0 6px rgba(255,180,58,.45)}
+.joy-btns i:last-child{background:radial-gradient(circle at 35% 30%,#ffb3d5,var(--mag) 55%,#8a1448);box-shadow:0 2px 0 #4a0826,0 0 6px rgba(255,77,157,.45)}
+.cab-desc{flex:1;min-width:0;color:var(--mut);font-size:.83rem;line-height:1.42}
+.cab-specs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,.07);font-size:.76rem;color:var(--cyan)}
+.cab-specs .diffwrap{display:inline-flex;align-items:center;gap:6px;font-family:var(--pix);font-size:.4rem;color:var(--dim)}
+.cab-specs .ctrltxt{color:var(--cyan);font-size:.75rem;flex:1;text-align:right;min-width:140px}
+/* Coin Door & Insert Coin CTA */
+.cab-door{
+  position:relative;padding:12px 13px;border-radius:13px;
+  background:linear-gradient(180deg,#121728 0%,#090d1a 100%);
+  border:1.5px solid #263154;
+  box-shadow:inset 0 2px 12px rgba(0,0,0,.75);
+}
+.coin-btn{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:11px;
+  padding:13px 16px;border-radius:11px;border:2px solid #ffd27a;
+  background:linear-gradient(180deg,#ff6a3d 0%,#d92c2c 52%,#a11818 100%);
+  color:#fff8e8;font-family:var(--pix);font-size:.66rem;letter-spacing:.9px;
+  text-shadow:0 2px 0 rgba(0,0,0,.45);
+  box-shadow:0 5px 0 #5e0c0c,0 0 24px rgba(255,95,60,.45),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .1s,box-shadow .1s,filter .15s;
+}
+.coin-btn:hover{filter:brightness(1.1);box-shadow:0 5px 0 #5e0c0c,0 0 32px rgba(255,180,58,.65),inset 0 1px 0 rgba(255,255,255,.5)}
+.coin-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #5e0c0c,0 0 16px rgba(255,180,58,.5)}
+.coin-slot{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:22px;border-radius:4px;background:#1a0606;border:1.5px solid #ffd27a;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.9);flex:none;
+}
+.coin-slot::after{content:"";width:3px;height:12px;border-radius:2px;background:#ffb43a;box-shadow:0 0 6px #ffb43a}
+.coin-sub{font-family:var(--body);font-size:.72rem;font-weight:700;opacity:.92;letter-spacing:.02em;margin-left:auto;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.28)}
+.cab-util{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cab-util .btn{flex:1;min-width:100px;padding:8px 10px;font-size:.46rem}
+.cab-util .icon-btn.small{width:36px;height:36px}
+.notice{border:1px solid rgba(110,168,255,.45);background:rgba(110,168,255,.08);border-radius:11px;padding:10px 12px;font-size:.82rem}
 .notice b{color:var(--blue)}
-.dacts{display:flex;gap:10px;flex-wrap:wrap}
-.dacts .btn{flex:1;min-width:150px}
+.dsup{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.75rem;color:var(--dim)}
+.dsup a{color:var(--cyan);font-weight:600}
+.dsup a.dtip{color:var(--amber)}
+.dsup a:hover{text-decoration:underline}
+@media(max-height:740px){.cab-marq{padding:10px 14px 9px}.cab-scroll{padding:9px 13px 11px;gap:9px}.cab-bezel{padding:6px}.cab-deck{padding:8px 11px}.cab-door{padding:9px 11px}.coin-btn{padding:10px 14px}}
 .mg-sec{margin-bottom:24px}
 .mg-sec>h4{font-family:var(--pix);font-size:.55rem;color:var(--cyan);letter-spacing:1px;margin-bottom:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 details.steps-d{border:1px solid var(--line2);border-radius:12px;background:var(--panel2);margin-bottom:20px}
@@ -355,7 +466,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   .cover{min-height:84px}
 }
 @media(max-width:640px){.th-title b{font-size:.8rem}#thShield{display:none}.th-bar{gap:8px}}
-@media(max-width:560px){.coinline,#shieldFoot,#ghLinkFoot{display:none}.frow{grid-template-columns:1fr}#toasts{left:12px;right:12px;max-width:none}.foot-r{gap:7px}.foot-tip,.foot-hire{padding:5px 8px;font-size:.39rem!important}}
+@media(max-width:560px){.coinline,#shieldFoot,#ghLinkFoot{display:none}.frow{grid-template-columns:1fr}#toasts{left:12px;right:12px;max-width:none}.foot-r{gap:7px}.foot-tip,.foot-hire{padding:5px 8px;font-size:.39rem!important}.cab-modal{width:calc(100vw - 16px);max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:18px 18px 14px 14px}.cab-marq{padding:11px 12px 10px}.cab-vents{display:none}.cab-scroll{padding:10px 11px 12px;gap:10px}.cab-bezel{padding:6px;border-radius:13px}.cab-deck{padding:9px 11px}.cab-deck-top{flex-direction:column;align-items:flex-start;gap:8px}.cab-specs .ctrltxt{text-align:left;min-width:0}.coin-btn{padding:12px 12px;font-size:.58rem}.coin-sub{display:none}}
 @media(pointer:coarse){
   .icon-btn{min-width:38px;min-height:38px}
   .btn.small{min-height:34px}
@@ -422,7 +533,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   </footer>
 </div>
 <div id="scrim"></div>
-<aside id="detail" class="drawer" role="dialog" aria-modal="true" aria-label="Game details"><div class="dhead"><h3>CABINET DETAILS</h3><button class="icon-btn" id="detailClose" data-af aria-label="Close"><span class="i-x"></span></button></div><div class="dbody" id="detailBody"></div></aside>
+<aside id="detail" class="cab-modal" role="dialog" aria-modal="true" aria-label="Arcade cabinet"><div class="cab-marq"><div class="cab-vents" aria-hidden="true"><i></i><i></i><i></i></div><div class="cab-mtitle"><h2 id="cabTitle">MO'S ARCADE</h2><div class="cab-msub" id="cabSub"></div></div><button class="icon-btn small" id="detailClose" data-af aria-label="Close cabinet"><span class="i-x"></span></button></div><div class="cab-scroll" id="detailBody"></div></aside>
 
 <div id="theater" hidden role="dialog" aria-modal="true" aria-label="Game player">
   <div class="th-bar"><button class="btn-g" id="thBack">◂ ARCADE</button><div class="th-title"><b id="thName"></b><span class="tag lime">EMBEDDED</span></div><div class="th-acts"><span class="tag amber" id="thShield">SHIELD ON</span><button class="icon-btn" id="thMute" title="Mute this game"><span class="i-vol"></span></button><button class="icon-btn" id="thRestart" title="Restart game"><span class="i-refresh"></span></button><button class="icon-btn" id="thFull" title="Fullscreen"><span class="i-expand"></span></button><button class="icon-btn" id="thClose" title="Close player"><span class="i-x"></span></button></div></div>
@@ -601,15 +712,19 @@ function closeDrawer(){if(!openEl)return;openEl.classList.remove('open');openEl=
 $('#scrim').addEventListener('click',closeDrawer);
 $('#detailClose').addEventListener('click',()=>{SFX.tick();closeDrawer()});
 function openDetail(id){const g=byId(id);if(!g)return;detailId=id;const hue=HUES[g.hue]||HUES.cyan,emb=g.type==='embedded';
+const modal=$('#detail');modal.style.setProperty('--hue',hue);
+$('#cabTitle').textContent=g.title;
+$('#cabSub').innerHTML=`<span class="g">${esc(g.genre).toUpperCase()}</span><span>·</span><span>${esc(g.year)}</span><span>·</span><span class="v" data-vis="${esc(g.id)}">${icon('eye')}<b>${fmtVis(visCounts[g.id])}</b></span>`;
 const badges=(emb?'<span class="tag lime">PLAYS HERE</span> ':'')+(g.sample?'<span class="tag blue">SAMPLE</span> ':'')+(g.featured?'<span class="tag amber">★ FEATURED</span>':'');
-const playLabel=emb?'PLAY IN THE ARCADE':g.sample?'ADD YOUR REAL LINK':'PLAY ON GITHUB PAGES';
+const coinLabel=g.sample?'ADD REAL LINK':'INSERT COIN';
+const coinSub=emb?'PLAY HERE':g.sample?'SETUP':'START ↗';
 const dshot=g.shot?`<img class="shot k0" src="${esc(g.shot)}" alt="" aria-hidden="true"><div class="shot-scrim" aria-hidden="true"></div>`:'';
 let editBtn='';
-$('#detailBody').innerHTML=`<div class="dcover" style="--hue:${hue}">${dshot}${coverSVG(g)}</div><div>${badges}</div><h2 style="color:${hue}">${esc(g.title)}</h2><p class="ddesc">${esc(g.desc)}</p><div class="meta"><div><label>GENRE</label><b>${esc(g.genre)}</b></div><div><label>YEAR</label><b>${esc(g.year)}</b></div><div><label>DIFFICULTY</label><b>${DIFF_LBL[g.diff]}</b><div style="margin-top:6px">${pipsHTML(g.diff,hue)}</div></div><div><label>VISITORS</label><b data-vis="${esc(g.id)}">${fmtVis(visCounts[g.id])}</b></div></div><div class="ctrlbox"><label>CONTROLS</label>${esc(emb?'Uses its own controls — see the game.':GENRE_CTRL[g.genre]||'Mouse / tap / keyboard')}</div>${g.sample?'<div class="notice"><b>This is a sample cabinet.</b> Point it at your real game in the Back Office — paste your GitHub Pages link and it goes live.</div>':''}<div class="urlrow"><code>${esc(emb?(g.fileName||'embedded.html')+' · '+fmtSize(g.size||0):g.url)}</code>${emb?`<button class="icon-btn small" id="dDl" aria-label="Download original file">${icon('dl')}</button>`:`<button class="icon-btn small" id="dCopy" aria-label="Copy link">${icon('copy')}</button>`}</div><div class="dacts"><button class="btn ${g.sample?'btn-o':'btn-p'}" id="dPlay">${playLabel} ${emb||g.sample?'':icon('ext')}</button><button class="btn btn-o" id="dShare" aria-label="Share this cabinet">${icon('share')} SHARE</button>${editBtn}</div><div class="dsup"><span>Enjoying this cabinet?</span><span><a class="dtip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener">Tip on Gumroad ↗</a> · <a href="https://www.linkedin.com/in/mbnav/" target="_blank" rel="noopener">Custom Games ↗</a></span></div>`;
+$('#detailBody').innerHTML=`<div class="cab-bezel"><div class="cab-crt">${badges?`<div class="badges">${badges}</div>`:''}${dshot}${coverSVG(g)}</div></div><div class="cab-deck"><div class="cab-deck-top"><div class="cab-joy" aria-hidden="true"><span class="joy-stick"></span><span class="joy-btns"><i></i><i></i></span></div><p class="cab-desc">${esc(g.desc)}</p></div><div class="cab-specs"><span class="diffwrap">${DIFF_LBL[g.diff]} ${pipsHTML(g.diff,hue)}</span><span class="ctrltxt">${esc(emb?'Uses its own controls':GENRE_CTRL[g.genre]||'Mouse / tap / keyboard')}</span></div></div>${g.sample?'<div class="notice"><b>Sample cabinet.</b> Point it at your real game in the Back Office to go live.</div>':''}<div class="cab-door"><button class="coin-btn" id="dPlay"><span class="coin-slot" aria-hidden="true"></span><span>${coinLabel}</span><span class="coin-sub">${coinSub}</span></button><div class="cab-util"><button class="btn btn-o" id="dShare" aria-label="Share this cabinet">${icon('share')} SHARE</button>${emb?`<button class="icon-btn small" id="dDl" title="Download original file" aria-label="Download original file">${icon('dl')}</button>`:`<button class="icon-btn small" id="dCopy" title="Copy game link" aria-label="Copy link">${icon('copy')}</button>`}${editBtn}</div><div class="dsup"><span>Enjoying this cabinet?</span><span><a class="dtip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener">Tip on Gumroad ↗</a> · <a href="https://www.linkedin.com/in/mbnav/" target="_blank" rel="noopener">Custom Games ↗</a></span></div></div>`;
 const cp=$('#dCopy');if(cp)cp.addEventListener('click',()=>copyText(g.url));const dd=$('#dDl');if(dd)dd.addEventListener('click',()=>exportGame(g));
 $('#dShare').addEventListener('click',()=>shareLink(g.title+" — Mo's Arcade",g.desc,ARCADE_URL+'?game='+encodeURIComponent(g.id)));
-$('#dPlay').addEventListener('click',()=>{SFX.click();playGame(g)});
-openDrawer($('#detail'))}
+$('#dPlay').addEventListener('click',()=>{audio();SFX.insertCoin();playGame(g)});
+openDrawer(modal)}
 function copyText(txt,msg){const done=()=>{SFX.tick();toast(msg||'Link copied to clipboard.','success')};
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(fb);else fb();
 function fb(){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done()}catch(e){toast('Could not copy — long-press the link instead.','warn')}}}
