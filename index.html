@@ -217,7 +217,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;o
 .cab-marq{
   flex:none;position:relative;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:14px 16px 12px;
+  padding:clamp(8px,1.5dvh,14px) clamp(12px,2vw,16px) clamp(7px,1.2dvh,12px);
   background:
     radial-gradient(ellipse 90% 120% at 50% 0%,color-mix(in srgb,var(--hue) 28%,transparent),transparent 72%),
     linear-gradient(180deg,#202a4e 0%,#121830 100%);
@@ -233,24 +233,26 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;o
 .cab-vents i{display:block;width:16px;height:2px;border-radius:2px;background:#070912;box-shadow:0 1px 0 rgba(255,255,255,.16)}
 .cab-mtitle{flex:1;min-width:0;text-align:center}
 .cab-mtitle h2{
-  font-family:var(--disp);font-weight:400;font-size:clamp(1.08rem,3.4vw,1.38rem);line-height:1.05;
+  font-family:var(--disp);font-weight:400;font-size:clamp(.98rem,min(3.2vw,2.6dvh),1.36rem);line-height:1.05;
   color:var(--ink);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   text-shadow:0 0 16px color-mix(in srgb,var(--hue) 70%,transparent),0 2px 0 rgba(0,0,0,.6);
 }
-.cab-msub{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:5px;font-family:var(--pix);font-size:.4rem;color:var(--mut);letter-spacing:.6px;flex-wrap:wrap}
+.cab-msub{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:clamp(3px,.6dvh,5px);font-family:var(--pix);font-size:clamp(.34rem,.8dvh,.4rem);color:var(--mut);letter-spacing:.6px;flex-wrap:wrap}
 .cab-msub .g{color:var(--hue)}
 .cab-msub .v{display:inline-flex;align-items:center;gap:3px}
 .cab-msub .v svg{width:10px;height:10px;color:var(--hue)}
-.cab-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 15px 14px;display:flex;flex-direction:column;gap:12px}
+.cab-scroll{flex:1 1 auto;min-height:0;overflow:hidden;padding:clamp(8px,1.4dvh,13px) clamp(10px,2vw,15px);display:flex;flex-direction:column;gap:clamp(7px,1.2dvh,12px)}
 /* Recessed CRT Monitor */
 .cab-bezel{
-  position:relative;padding:9px;border-radius:16px;
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+  position:relative;padding:clamp(5px,1dvh,9px);border-radius:15px;
   background:linear-gradient(145deg,#1d2338,#090c16 65%,#141a2d);
   border:1.5px solid #2a3454;
   box-shadow:inset 0 6px 18px rgba(0,0,0,.85),0 6px 20px rgba(0,0,0,.5);
 }
 .cab-crt{
-  position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;
+  flex:1 1 auto;min-height:0;width:100%;
+  position:relative;aspect-ratio:16/10;max-height:clamp(112px,35dvh,290px);border-radius:11px;overflow:hidden;
   border:2px solid #05070e;
   background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--hue) 22%,#080b16),#060812 80%);
   box-shadow:inset 0 0 28px rgba(0,0,0,.85),0 0 18px color-mix(in srgb,var(--hue) 24%,transparent);
@@ -264,62 +266,70 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;o
   box-shadow:inset 0 0 18px rgba(0,0,0,.7);
 }
 .cab-crt .badges{position:absolute;top:8px;left:8px;z-index:5}
+.cab-side{flex:0 0 auto;display:flex;flex-direction:column;gap:clamp(7px,1.2dvh,12px);min-width:0}
 /* Angled Arcade Control Deck */
 .cab-deck{
-  position:relative;padding:11px 13px;border-radius:13px;
+  flex:0 0 auto;position:relative;padding:clamp(7px,1.2dvh,11px) clamp(10px,1.8vw,13px);border-radius:12px;
   background:linear-gradient(180deg,#1a2240 0%,#10162c 100%);
   border:1px solid #2b3860;
   box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 6px 14px rgba(0,0,0,.45);
 }
-.cab-deck-top{display:flex;align-items:center;gap:12px}
+.cab-deck-top{display:flex;align-items:center;gap:clamp(8px,1.5vw,12px)}
 .cab-joy{
-  flex:none;display:flex;align-items:center;gap:10px;
-  padding:6px 10px;border-radius:10px;background:#0a0e1d;border:1px solid #202a4a;
+  flex:none;display:flex;align-items:center;gap:8px;
+  padding:5px 8px;border-radius:9px;background:#0a0e1d;border:1px solid #202a4a;
 }
-.joy-stick{position:relative;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a3558,#070912);border:1.5px solid #2e3b63;display:grid;place-items:center}
-.joy-stick::after{content:"";width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,var(--hue) 42%,color-mix(in srgb,var(--hue) 45%,#000) 100%);box-shadow:0 2px 6px rgba(0,0,0,.7),0 0 8px color-mix(in srgb,var(--hue) 60%,transparent)}
+.joy-stick{position:relative;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a3558,#070912);border:1.5px solid #2e3b63;display:grid;place-items:center}
+.joy-stick::after{content:"";width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,var(--hue) 42%,color-mix(in srgb,var(--hue) 45%,#000) 100%);box-shadow:0 2px 6px rgba(0,0,0,.7),0 0 8px color-mix(in srgb,var(--hue) 60%,transparent)}
 .joy-btns{display:flex;gap:5px}
-.joy-btns i{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe4a3,var(--amber) 55%,#9e5e08);box-shadow:0 2px 0 #4d2c02,0 0 6px rgba(255,180,58,.45)}
+.joy-btns i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe4a3,var(--amber) 55%,#9e5e08);box-shadow:0 2px 0 #4d2c02,0 0 6px rgba(255,180,58,.45)}
 .joy-btns i:last-child{background:radial-gradient(circle at 35% 30%,#ffb3d5,var(--mag) 55%,#8a1448);box-shadow:0 2px 0 #4a0826,0 0 6px rgba(255,77,157,.45)}
-.cab-desc{flex:1;min-width:0;color:var(--mut);font-size:.83rem;line-height:1.42}
-.cab-specs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,.07);font-size:.76rem;color:var(--cyan)}
-.cab-specs .diffwrap{display:inline-flex;align-items:center;gap:6px;font-family:var(--pix);font-size:.4rem;color:var(--dim)}
-.cab-specs .ctrltxt{color:var(--cyan);font-size:.75rem;flex:1;text-align:right;min-width:140px}
+.cab-desc{flex:1;min-width:0;color:var(--mut);font-size:clamp(.75rem,1.4dvh,.83rem);line-height:1.38;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cab-specs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:clamp(6px,1dvh,9px);padding-top:clamp(5px,.8dvh,8px);border-top:1px solid rgba(255,255,255,.07);font-size:.74rem;color:var(--cyan)}
+.cab-specs .diffwrap{display:inline-flex;align-items:center;gap:6px;font-family:var(--pix);font-size:.38rem;color:var(--dim)}
+.cab-specs .ctrltxt{color:var(--cyan);font-size:clamp(.7rem,1.2dvh,.75rem);flex:1;text-align:right;min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Coin Door & Insert Coin CTA */
 .cab-door{
-  position:relative;padding:12px 13px;border-radius:13px;
+  flex:0 0 auto;position:relative;padding:clamp(8px,1.3dvh,12px) clamp(10px,1.8vw,13px);border-radius:12px;
   background:linear-gradient(180deg,#121728 0%,#090d1a 100%);
   border:1.5px solid #263154;
   box-shadow:inset 0 2px 12px rgba(0,0,0,.75);
 }
 .coin-btn{
-  width:100%;display:flex;align-items:center;justify-content:center;gap:11px;
-  padding:13px 16px;border-radius:11px;border:2px solid #ffd27a;
+  width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:clamp(9px,1.5dvh,13px) 14px;border-radius:10px;border:2px solid #ffd27a;
   background:linear-gradient(180deg,#ff6a3d 0%,#d92c2c 52%,#a11818 100%);
-  color:#fff8e8;font-family:var(--pix);font-size:.66rem;letter-spacing:.9px;
+  color:#fff8e8;font-family:var(--pix);font-size:clamp(.52rem,1.2dvh,.66rem);letter-spacing:.9px;
   text-shadow:0 2px 0 rgba(0,0,0,.45);
-  box-shadow:0 5px 0 #5e0c0c,0 0 24px rgba(255,95,60,.45),inset 0 1px 0 rgba(255,255,255,.4);
+  box-shadow:0 4px 0 #5e0c0c,0 0 24px rgba(255,95,60,.45),inset 0 1px 0 rgba(255,255,255,.4);
   transition:transform .1s,box-shadow .1s,filter .15s;
 }
-.coin-btn:hover{filter:brightness(1.1);box-shadow:0 5px 0 #5e0c0c,0 0 32px rgba(255,180,58,.65),inset 0 1px 0 rgba(255,255,255,.5)}
-.coin-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #5e0c0c,0 0 16px rgba(255,180,58,.5)}
+.coin-btn:hover{filter:brightness(1.1);box-shadow:0 4px 0 #5e0c0c,0 0 32px rgba(255,180,58,.65),inset 0 1px 0 rgba(255,255,255,.5)}
+.coin-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #5e0c0c,0 0 16px rgba(255,180,58,.5)}
 .coin-slot{
   display:inline-flex;align-items:center;justify-content:center;
-  width:18px;height:22px;border-radius:4px;background:#1a0606;border:1.5px solid #ffd27a;
+  width:16px;height:20px;border-radius:4px;background:#1a0606;border:1.5px solid #ffd27a;
   box-shadow:inset 0 2px 4px rgba(0,0,0,.9);flex:none;
 }
-.coin-slot::after{content:"";width:3px;height:12px;border-radius:2px;background:#ffb43a;box-shadow:0 0 6px #ffb43a}
-.coin-sub{font-family:var(--body);font-size:.72rem;font-weight:700;opacity:.92;letter-spacing:.02em;margin-left:auto;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.28)}
-.cab-util{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-.cab-util .btn{flex:1;min-width:100px;padding:8px 10px;font-size:.46rem}
-.cab-util .icon-btn.small{width:36px;height:36px}
-.notice{border:1px solid rgba(110,168,255,.45);background:rgba(110,168,255,.08);border-radius:11px;padding:10px 12px;font-size:.82rem}
+.coin-slot::after{content:"";width:3px;height:11px;border-radius:2px;background:#ffb43a;box-shadow:0 0 6px #ffb43a}
+.coin-sub{font-family:var(--body);font-size:.7rem;font-weight:700;opacity:.92;letter-spacing:.02em;margin-left:auto;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.28)}
+.cab-util{display:flex;align-items:center;gap:7px;margin-top:clamp(6px,1dvh,10px);flex-wrap:nowrap}
+.cab-util .btn{flex:1;min-width:0;padding:clamp(6px,1dvh,8px) 10px;font-size:.44rem}
+.cab-util .icon-btn.small{width:34px;height:34px}
+.notice{border:1px solid rgba(110,168,255,.45);background:rgba(110,168,255,.08);border-radius:10px;padding:8px 10px;font-size:.78rem}
 .notice b{color:var(--blue)}
-.dsup{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.75rem;color:var(--dim)}
+.dsup{margin-top:clamp(6px,1dvh,10px);padding-top:clamp(6px,.9dvh,9px);border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:clamp(.68rem,1.2dvh,.75rem);color:var(--dim)}
 .dsup a{color:var(--cyan);font-weight:600}
 .dsup a.dtip{color:var(--amber)}
 .dsup a:hover{text-decoration:underline}
-@media(max-height:740px){.cab-marq{padding:10px 14px 9px}.cab-scroll{padding:9px 13px 11px;gap:9px}.cab-bezel{padding:6px}.cab-deck{padding:8px 11px}.cab-door{padding:9px 11px}.coin-btn{padding:10px 14px}}
+@media(max-height:680px){.cab-desc{-webkit-line-clamp:2}.cab-joy{display:none}}
+@media(max-height:540px) and (min-width:540px){
+  .cab-modal{width:min(760px,calc(100vw - 24px))}
+  .cab-scroll{flex-direction:row;align-items:stretch}
+  .cab-bezel{flex:1.05 1 0;min-width:0}
+  .cab-crt{max-height:none;height:100%}
+  .cab-side{flex:1 1 0;justify-content:space-between}
+}
 .mg-sec{margin-bottom:24px}
 .mg-sec>h4{font-family:var(--pix);font-size:.55rem;color:var(--cyan);letter-spacing:1px;margin-bottom:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 details.steps-d{border:1px solid var(--line2);border-radius:12px;background:var(--panel2);margin-bottom:20px}
@@ -716,7 +726,7 @@ const coinLabel=g.sample?'ADD REAL LINK':'INSERT COIN';
 const coinSub=emb?'PLAY HERE':g.sample?'SETUP':'START ↗';
 const dshot=g.shot?`<img class="shot k0" src="${esc(g.shot)}" alt="" aria-hidden="true"><div class="shot-scrim" aria-hidden="true"></div>`:'';
 let editBtn='';
-$('#detailBody').innerHTML=`<div class="cab-bezel"><div class="cab-crt">${badges?`<div class="badges">${badges}</div>`:''}${dshot}${coverSVG(g)}</div></div><div class="cab-deck"><div class="cab-deck-top"><div class="cab-joy" aria-hidden="true"><span class="joy-stick"></span><span class="joy-btns"><i></i><i></i></span></div><p class="cab-desc">${esc(g.desc)}</p></div><div class="cab-specs"><span class="diffwrap">${DIFF_LBL[g.diff]} ${pipsHTML(g.diff,hue)}</span><span class="ctrltxt">${esc(emb?'Uses its own controls':GENRE_CTRL[g.genre]||'Mouse / tap / keyboard')}</span></div></div>${g.sample?'<div class="notice"><b>Sample cabinet.</b> Point it at your real game in the Back Office to go live.</div>':''}<div class="cab-door"><button class="coin-btn" id="dPlay"><span class="coin-slot" aria-hidden="true"></span><span>${coinLabel}</span><span class="coin-sub">${coinSub}</span></button><div class="cab-util"><button class="btn btn-o" id="dShare" aria-label="Share this cabinet">${icon('share')} SHARE</button>${emb?`<button class="icon-btn small" id="dDl" title="Download original file" aria-label="Download original file">${icon('dl')}</button>`:`<button class="icon-btn small" id="dCopy" title="Copy game link" aria-label="Copy link">${icon('copy')}</button>`}${editBtn}</div><div class="dsup"><span>Enjoying this cabinet?</span><span><a class="dtip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener">Tip on Gumroad ↗</a> · <a href="https://www.linkedin.com/in/mbnav/" target="_blank" rel="noopener">Custom Games ↗</a></span></div></div>`;
+$('#detailBody').innerHTML=`<div class="cab-bezel"><div class="cab-crt">${badges?`<div class="badges">${badges}</div>`:''}${dshot}${coverSVG(g)}</div></div><div class="cab-side"><div class="cab-deck"><div class="cab-deck-top"><div class="cab-joy" aria-hidden="true"><span class="joy-stick"></span><span class="joy-btns"><i></i><i></i></span></div><p class="cab-desc">${esc(g.desc)}</p></div><div class="cab-specs"><span class="diffwrap">${DIFF_LBL[g.diff]} ${pipsHTML(g.diff,hue)}</span><span class="ctrltxt">${esc(emb?'Uses its own controls':GENRE_CTRL[g.genre]||'Mouse / tap / keyboard')}</span></div></div>${g.sample?'<div class="notice"><b>Sample cabinet.</b> Point it at your real game in the Back Office to go live.</div>':''}<div class="cab-door"><button class="coin-btn" id="dPlay"><span class="coin-slot" aria-hidden="true"></span><span>${coinLabel}</span><span class="coin-sub">${coinSub}</span></button><div class="cab-util"><button class="btn btn-o" id="dShare" aria-label="Share this cabinet">${icon('share')} SHARE</button>${emb?`<button class="icon-btn small" id="dDl" title="Download original file" aria-label="Download original file">${icon('dl')}</button>`:`<button class="icon-btn small" id="dCopy" title="Copy game link" aria-label="Copy link">${icon('copy')}</button>`}${editBtn}</div><div class="dsup"><span>Enjoying this cabinet?</span><span><a class="dtip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener">Tip on Gumroad ↗</a> · <a href="https://www.linkedin.com/in/mbnav/" target="_blank" rel="noopener">Custom Games ↗</a></span></div></div></div>`;
 const cp=$('#dCopy');if(cp)cp.addEventListener('click',()=>copyText(g.url));const dd=$('#dDl');if(dd)dd.addEventListener('click',()=>exportGame(g));
 $('#dShare').addEventListener('click',()=>shareLink(g.title+" — Mo's Arcade",g.desc,ARCADE_URL+'?game='+encodeURIComponent(g.id)));
 $('#dPlay').addEventListener('click',()=>{audio();SFX.insertCoin();playGame(g)});
