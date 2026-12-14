@@ -1,0 +1,25 @@
+# Mo's Arcade
+
+**Play live:** https://monav26.github.io/mos-arcade/
+
+[![Mo's Arcade Preview](assets/og-preview.png)](https://monav26.github.io/mos-arcade/)
+
+**Mo's Arcade** is a zero-install web arcade showcasing **7 AI-made browser games** hosted on GitHub Pages — playable on desktop and mobile with no accounts or downloads.
+
+## Cabinets
+
+| Game | Genre | Play |
+| --- | --- | --- |
+| **Gaon Banao** | Strategy | [Play Gaon Banao](https://monav26.github.io/gaon-banao/) — Pakistani isometric village builder with heritage architecture, folk soundtrack & Urdu/English support |
+| **Cozy Golf** | Casual | [Play Cozy Golf](https://monav26.github.io/cozy-golf/) — Isometric & top-down golf resort designer, tycoon sim & championship golf |
+| **Privateer 3D** | Action | [Play Privateer 3D](https://monav26.github.io/privateer-3d/) — 3D arcade naval combat across 10 seas, 500 voyages, fort sieges & dynamic weather |
+| **Boots on the Ground** | Adventure | [Play Boots on the Ground](https://monav26.github.io/boots-on-the-ground/) — Archaeological field-survey & excavation sim in 2D and 2.5D diorama views |
+| **Parsec 3D** | Arcade | [Play Parsec 3D](https://monav26.github.io/parsec-3d/) — Offline 3D space-combat shooter with 42 ships, 500 missions & gamepad/touch support |
+| **MIMAR** | Puzzle | [Play MIMAR](https://monav26.github.io/mimar/) — Interactive 2D architectural floor planner & layout studio |
+| **Shahzada** | Action | [Play Shahzada](https://monav26.github.io/shahzada/) — Mughal cinematic action-platformer with toggleable 2D/3D mode & sword combat |
+
+## Highlights
+- Single-screen responsive arcade grid (desktop + 2-column mobile touch layout)
+- Custom day/night cabinet artwork that adapts automatically to your local time
+- Animated gameplay screenshot backdrops behind every cabinet
+- Live site & per-cabinet visitor counters + one-tap Share links
