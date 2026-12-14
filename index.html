@@ -171,10 +171,15 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;o
 #empty svg{width:56px;height:50px;margin:0 auto 14px;opacity:.75}
 #empty h3{font-family:var(--disp);font-weight:400;color:var(--ink);margin-bottom:6px}
 #empty .btn{margin-top:14px}
-#foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px clamp(12px,2.5vw,26px);padding-bottom:calc(7px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(7,9,18,.88);font-size:.76rem;color:var(--dim)}
-.foot-r{display:flex;align-items:center;gap:12px}
+#foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px clamp(12px,2.5vw,26px);padding-bottom:calc(7px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(7,9,18,.88);font-size:.76rem;color:var(--dim)}
+.foot-r{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
 #foot a{color:var(--mut);font-size:.78rem}
 #foot a:hover{color:var(--amber)}
+.foot-hire{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:8px;font-family:var(--pix);font-size:.42rem;letter-spacing:.4px;white-space:nowrap;background:rgba(62,224,255,.1);border:1px solid rgba(62,224,255,.4);color:var(--cyan)!important;transition:background .15s,border-color .15s,color .15s,transform .15s}
+.foot-hire:hover{background:rgba(62,224,255,.2);border-color:var(--cyan);color:var(--ink)!important;transform:translateY(-1px)}
+.dsup{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.78rem;color:var(--dim)}
+.dsup a{color:var(--cyan);font-weight:600}
+.dsup a:hover{text-decoration:underline}
 .coinline{font-family:var(--pix);font-size:.44rem;color:var(--mag);animation:blink 1.4s steps(2) infinite}
 #scrim{position:fixed;inset:0;z-index:1400;background:rgba(4,6,12,.66);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
 #scrim.show{opacity:1;pointer-events:auto}
@@ -343,7 +348,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   .cover{min-height:84px}
 }
 @media(max-width:640px){.th-title b{font-size:.8rem}#thShield{display:none}.th-bar{gap:8px}}
-@media(max-width:560px){.coinline{display:none}.frow{grid-template-columns:1fr}#toasts{left:12px;right:12px;max-width:none}}
+@media(max-width:560px){.coinline,#shieldFoot{display:none}.frow{grid-template-columns:1fr}#toasts{left:12px;right:12px;max-width:none}.foot-r{gap:8px}.foot-hire{padding:5px 8px;font-size:.39rem}}
 @media(pointer:coarse){
   .icon-btn{min-width:38px;min-height:38px}
   .btn.small{min-height:34px}
@@ -404,9 +409,9 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
     <div id="empty" hidden><svg viewBox="0 0 10 9" aria-hidden="true"><g fill="#a07bff"><path d="M2 0h6v1H2zM1 1h8v1H1zM0 2h2v2H0zM4 2h2v2H4zM8 2h2v2H8zM0 4h10v4H0z"/></g><path d="M1 8h1v1H1zM3 8h2v1H3zM6 8h2v1H6zM9 8h1v1H9z" fill="#070912"/></svg><h3>No cabinets found</h3><p>The ghost ate your results. Try a different search or genre.</p><button class="btn btn-o small" id="emptyClear">CLEAR FILTERS</button></div>
   </main>
   <footer id="foot">
-    <small>© 2026 <span id="footerName2">Mo's Arcade</span> · GitHub Pages</small>
+    <small>© 2026 <span id="footerName2">Mo's Arcade</span></small>
     <span class="coinline">INSERT COIN ▸</span>
-    <div class="foot-r"><span class="tag lime" id="shieldFoot">SHIELD ON</span><a id="ghLinkFoot" href="https://github.com/MoNav26" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div class="foot-r"><a id="hireLink" class="foot-hire" href="https://www.linkedin.com/in/mbnav/" target="_blank" rel="noopener" title="Hire Mo on LinkedIn for custom browser games & interactive web tools">HIRE ME / CUSTOM GAMES ↗</a><span class="tag lime" id="shieldFoot">SHIELD ON</span><a id="ghLinkFoot" href="https://github.com/MoNav26" target="_blank" rel="noopener">GitHub ↗</a></div>
   </footer>
 </div>
 <div id="scrim"></div>
@@ -592,12 +597,12 @@ const badges=(emb?'<span class="tag lime">PLAYS HERE</span> ':'')+(g.sample?'<sp
 const playLabel=emb?'PLAY IN THE ARCADE':g.sample?'ADD YOUR REAL LINK':'PLAY ON GITHUB PAGES';
 const dshot=g.shot?`<img class="shot k0" src="${esc(g.shot)}" alt="" aria-hidden="true"><div class="shot-scrim" aria-hidden="true"></div>`:'';
 let editBtn='';
-$('#detailBody').innerHTML=`<div class="dcover" style="--hue:${hue}">${dshot}${coverSVG(g)}</div><div>${badges}</div><h2 style="color:${hue}">${esc(g.title)}</h2><p class="ddesc">${esc(g.desc)}</p><div class="meta"><div><label>GENRE</label><b>${esc(g.genre)}</b></div><div><label>YEAR</label><b>${esc(g.year)}</b></div><div><label>DIFFICULTY</label><b>${DIFF_LBL[g.diff]}</b><div style="margin-top:6px">${pipsHTML(g.diff,hue)}</div></div><div><label>VISITORS</label><b data-vis="${esc(g.id)}">${fmtVis(visCounts[g.id])}</b></div></div><div class="ctrlbox"><label>CONTROLS</label>${esc(emb?'Uses its own controls — see the game.':GENRE_CTRL[g.genre]||'Mouse / tap / keyboard')}</div>${g.sample?'<div class="notice"><b>This is a sample cabinet.</b> Point it at your real game in the Back Office — paste your GitHub Pages link and it goes live.</div>':''}<div class="urlrow"><code>${esc(emb?(g.fileName||'embedded.html')+' · '+fmtSize(g.size||0):g.url)}</code>${emb?`<button class="icon-btn small" id="dDl" aria-label="Download original file">${icon('dl')}</button>`:`<button class="icon-btn small" id="dCopy" aria-label="Copy link">${icon('copy')}</button>`}</div><div class="dacts"><button class="btn ${g.sample?'btn-o':'btn-p'}" id="dPlay">${playLabel} ${emb||g.sample?'':icon('ext')}</button><button class="btn btn-o" id="dShare" aria-label="Share this cabinet">${icon('share')} SHARE</button>${editBtn}</div>`;
+$('#detailBody').innerHTML=`<div class="dcover" style="--hue:${hue}">${dshot}${coverSVG(g)}</div><div>${badges}</div><h2 style="color:${hue}">${esc(g.title)}</h2><p class="ddesc">${esc(g.desc)}</p><div class="meta"><div><label>GENRE</label><b>${esc(g.genre)}</b></div><div><label>YEAR</label><b>${esc(g.year)}</b></div><div><label>DIFFICULTY</label><b>${DIFF_LBL[g.diff]}</b><div style="margin-top:6px">${pipsHTML(g.diff,hue)}</div></div><div><label>VISITORS</label><b data-vis="${esc(g.id)}">${fmtVis(visCounts[g.id])}</b></div></div><div class="ctrlbox"><label>CONTROLS</label>${esc(emb?'Uses its own controls — see the game.':GENRE_CTRL[g.genre]||'Mouse / tap / keyboard')}</div>${g.sample?'<div class="notice"><b>This is a sample cabinet.</b> Point it at your real game in the Back Office — paste your GitHub Pages link and it goes live.</div>':''}<div class="urlrow"><code>${esc(emb?(g.fileName||'embedded.html')+' · '+fmtSize(g.size||0):g.url)}</code>${emb?`<button class="icon-btn small" id="dDl" aria-label="Download original file">${icon('dl')}</button>`:`<button class="icon-btn small" id="dCopy" aria-label="Copy link">${icon('copy')}</button>`}</div><div class="dacts"><button class="btn ${g.sample?'btn-o':'btn-p'}" id="dPlay">${playLabel} ${emb||g.sample?'':icon('ext')}</button><button class="btn btn-o" id="dShare" aria-label="Share this cabinet">${icon('share')} SHARE</button>${editBtn}</div><div class="dsup"><span>Want a custom game or web tool?</span><a href="https://www.linkedin.com/in/mbnav/" target="_blank" rel="noopener">Hire Mo on LinkedIn ↗</a></div>`;
 const cp=$('#dCopy');if(cp)cp.addEventListener('click',()=>copyText(g.url));const dd=$('#dDl');if(dd)dd.addEventListener('click',()=>exportGame(g));
 $('#dShare').addEventListener('click',()=>shareLink(g.title+" — Mo's Arcade",g.desc,ARCADE_URL+'?game='+encodeURIComponent(g.id)));
 $('#dPlay').addEventListener('click',()=>{SFX.click();playGame(g)});
 openDrawer($('#detail'))}
-function copyText(txt){const done=()=>{SFX.tick();toast('Link copied to clipboard.','success')};
+function copyText(txt,msg){const done=()=>{SFX.tick();toast(msg||'Link copied to clipboard.','success')};
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(fb);else fb();
 function fb(){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done()}catch(e){toast('Could not copy — long-press the link instead.','warn')}}}
 function exportGame(g){try{const blob=new Blob([dec64(g.html)],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=g.fileName||slugify(g.title)+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);SFX.tick();toast('Original game file downloaded.','success')}catch(e){toast('Could not export this game.','danger')}}
