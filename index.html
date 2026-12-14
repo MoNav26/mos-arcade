@@ -522,10 +522,16 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   .icon-btn.small{width:32px;height:32px;min-width:32px;min-height:32px}
   .chip{padding:8px 11px;min-height:34px}
 }
-@media(max-width:360px){
+@media(max-width:390px){
+  #nav{gap:4px;padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top))}
+  .brand{padding:4px 7px;gap:4px}
+  .brand svg{width:16px;height:12px}
   #heroTitle{font-size:.74rem}
-  #siteVisPill{display:none}
-  #nav .icon-btn{width:32px;height:32px;min-width:32px;min-height:32px}
+  #siteVisPill{display:inline-flex;padding:4px 6px;gap:3px;font-size:.38rem}
+  #siteVisPill svg{width:10px;height:10px}
+  .nav-act{gap:4px}
+  #nav .icon-btn{width:30px;height:30px;min-width:30px;min-height:30px}
+  #nav .icon-btn svg{width:14px;height:14px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}.shot{animation:none!important;transform:scale(1.04)!important}}
 @media print{#bgFx,#nav,#controls,#coach,#scrim,#detail,#manager,#theater,#toasts,.bulbs{display:none!important}html,body,#app{height:auto;overflow:visible;background:#fff;color:#111}body::after{display:none}#stage{overflow:visible}#grid{display:block}.card{break-inside:avoid;border:1px solid #bbb;box-shadow:none;margin-bottom:14px}.card .cover{display:none}a{color:#111;text-decoration:underline}}
@@ -748,11 +754,11 @@ $$('[data-vis]').forEach(el=>{if(el.dataset.vis!==key)return;const b=el.tagName=
 $$('[data-mg-vis]').forEach(el=>{if(el.dataset.mgVis===key)el.textContent=txt})}
 function initVisitors(){const isLocal=location.protocol==='file:';
 const siteMode=(!isLocal&&!SS.get('mosVis_site'))?'hit':'get';
-visFetch(siteMode,'site-visits').then(v=>{if(typeof v==='number'){if(siteMode==='hit')SS.set('mosVis_site','1');visCounts._site=v;saveVisCache();updateVisDOM('_site')}}).catch(()=>{});
-Promise.allSettled(state.games.map(g=>visFetch('get','cab-'+slugify(g.id)).then(v=>{if(typeof v==='number'){visCounts[g.id]=v;updateVisDOM(g.id)}}))).then(()=>{saveVisCache();if(filters.sort==='popular')renderGrid()})}
+visFetch(siteMode,'site-visits').then(v=>{if(typeof v==='number'){if(siteMode==='hit')SS.set('mosVis_site','1');visCounts._site=Math.max(visCounts._site||0,v);saveVisCache();updateVisDOM('_site')}}).catch(()=>{});
+Promise.allSettled(state.games.map(g=>visFetch('get','cab-'+slugify(g.id)).then(v=>{if(typeof v==='number'){visCounts[g.id]=Math.max(visCounts[g.id]||0,v);updateVisDOM(g.id)}}))).then(()=>{saveVisCache();if(filters.sort==='popular')renderGrid()})}
 function trackCabinetVisit(g){if(!g||!g.id||g.sample)return;const isLocal=location.protocol==='file:',sk='mosVis_cab_'+g.id;if(isLocal||SS.get(sk))return;SS.set(sk,'1');
 visCounts[g.id]=(typeof visCounts[g.id]==='number'?visCounts[g.id]:0)+1;updateVisDOM(g.id);saveVisCache();
-visFetch('hit','cab-'+slugify(g.id),true).then(v=>{if(typeof v==='number'){visCounts[g.id]=v;updateVisDOM(g.id);saveVisCache()}}).catch(()=>{})}
+visFetch('hit','cab-'+slugify(g.id),true).then(v=>{if(typeof v==='number'){visCounts[g.id]=Math.max(visCounts[g.id]||0,v);updateVisDOM(g.id);saveVisCache()}}).catch(()=>{})}
 let AC=null,master=null,soundOn=LS.get(SKEY)!=='0',lastHover=0;
 function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=soundOn?.5:0;master.connect(AC.destination)}catch(e){}}if(AC&&AC.state==='suspended')AC.resume()}
 function beep(f,d=.07,type='square',v=.16,slide=0,delay=0){if(!AC||!soundOn)return;const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)}
