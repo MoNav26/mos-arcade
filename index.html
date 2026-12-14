@@ -459,11 +459,16 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   .cfoot{margin-top:7px}
 }
 @media(max-width:767px){
+  #nav{gap:6px;padding:7px 10px;padding-top:calc(7px + env(safe-area-inset-top))}
+  .brand{flex:0 0 auto;gap:6px;padding:5px 9px}
+  .brand svg{width:20px;height:15px}
+  #heroTitle{font-size:.88rem}
   .statpill.cabpill{display:none}
   #siteVisPill .vl{display:none}
-  #siteVisPill{padding:7px 9px}
+  #siteVisPill{flex:0 0 auto;padding:6px 8px;gap:4px;font-size:.42rem}
+  .nav-act{gap:5px}
   #surprise .bl,#managerBtn .sl,#soundBtn .sl,#skyBtn .skl{display:none}
-  #surprise,#managerBtn,#soundBtn,#skyBtn{width:38px;padding:0}
+  #surprise,#managerBtn,#soundBtn,#skyBtn{width:36px;padding:0}
   #controls{flex-wrap:wrap;gap:8px;padding:8px 12px}
   .search{flex:1 1 130px;min-width:0}
   .selectwrap{flex:0 0 auto}
@@ -472,13 +477,21 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   .card{min-height:200px}
   .cover{min-height:84px}
 }
-@media(max-width:640px){.th-title b{font-size:.8rem}#thShield{display:none}.th-bar{gap:8px}}
+@media(max-width:640px){.th-title b{font-size:.8rem}#thShield,#ghLink{display:none}.th-bar{gap:8px}}
 @media(max-width:560px){#shieldFoot,#ghLinkFoot{display:none}.frow{grid-template-columns:1fr}#toasts{left:12px;right:12px;max-width:none}.foot-r{gap:7px}.foot-tip,.foot-hire{padding:5px 8px;font-size:.39rem!important}.cab-modal{width:calc(100vw - 16px);max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:18px 18px 14px 14px}.cab-marq{padding:11px 12px 10px}.cab-vents{display:none}.cab-scroll{padding:10px 11px 12px;gap:10px}.cab-bezel{padding:6px;border-radius:13px}.cab-deck{padding:9px 11px}.cab-deck-top{flex-direction:column;align-items:flex-start;gap:8px}.cab-specs .ctrltxt{text-align:left;min-width:0}.coin-btn{padding:12px 12px;font-size:.58rem}.coin-sub{display:none}}
 @media(pointer:coarse){
   .icon-btn{min-width:38px;min-height:38px}
   .btn.small{min-height:34px}
 }
 @media(max-width:520px){
+  #nav{gap:5px;padding:7px 9px;padding-top:calc(7px + env(safe-area-inset-top))}
+  .brand{padding:5px 8px;gap:5px}
+  .brand svg{width:18px;height:13px}
+  #heroTitle{font-size:.82rem}
+  #siteVisPill{padding:5px 7px;font-size:.4rem}
+  #siteVisPill svg{width:11px;height:11px}
+  #nav .icon-btn{width:34px;height:34px;min-width:34px;min-height:34px;padding:0}
+  #nav .icon-btn svg{width:15px;height:15px}
   #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .card{min-height:164px}
   .cover{min-height:78px}
@@ -496,6 +509,11 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   .cacts{gap:4px}
   .icon-btn.small{width:32px;height:32px;min-width:32px;min-height:32px}
   .chip{padding:8px 11px;min-height:34px}
+}
+@media(max-width:360px){
+  #heroTitle{font-size:.74rem}
+  #siteVisPill{display:none}
+  #nav .icon-btn{width:32px;height:32px;min-width:32px;min-height:32px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}.shot{animation:none!important;transform:scale(1.04)!important}}
 @media print{#bgFx,#nav,#controls,#coach,#scrim,#detail,#manager,#theater,#toasts,.bulbs{display:none!important}html,body,#app{height:auto;overflow:visible;background:#fff;color:#111}body::after{display:none}#stage{overflow:visible}#grid{display:block}.card{break-inside:avoid;border:1px solid #bbb;box-shadow:none;margin-bottom:14px}.card .cover{display:none}a{color:#111;text-decoration:underline}}
