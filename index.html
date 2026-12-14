@@ -175,10 +175,15 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;o
 .foot-r{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
 #foot a{color:var(--mut);font-size:.78rem}
 #foot a:hover{color:var(--amber)}
-.foot-hire{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:8px;font-family:var(--pix);font-size:.42rem;letter-spacing:.4px;white-space:nowrap;background:rgba(62,224,255,.1);border:1px solid rgba(62,224,255,.4);color:var(--cyan)!important;transition:background .15s,border-color .15s,color .15s,transform .15s}
+.foot-tip,.foot-hire{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:8px;font-family:var(--pix);font-size:.42rem!important;letter-spacing:.4px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .15s}
+.foot-tip{background:rgba(255,180,58,.12);border:1px solid rgba(255,180,58,.45);color:var(--amber)!important}
+.foot-tip svg{width:12px;height:12px;flex:none}
+.foot-tip:hover{background:rgba(255,180,58,.22);border-color:var(--amber);color:var(--ink)!important;transform:translateY(-1px)}
+.foot-hire{background:rgba(62,224,255,.1);border:1px solid rgba(62,224,255,.4);color:var(--cyan)!important}
 .foot-hire:hover{background:rgba(62,224,255,.2);border-color:var(--cyan);color:var(--ink)!important;transform:translateY(-1px)}
 .dsup{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.78rem;color:var(--dim)}
 .dsup a{color:var(--cyan);font-weight:600}
+.dsup a.dtip{color:var(--amber)}
 .dsup a:hover{text-decoration:underline}
 .coinline{font-family:var(--pix);font-size:.44rem;color:var(--mag);animation:blink 1.4s steps(2) infinite}
 #scrim{position:fixed;inset:0;z-index:1400;background:rgba(4,6,12,.66);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
@@ -348,7 +353,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   .cover{min-height:84px}
 }
 @media(max-width:640px){.th-title b{font-size:.8rem}#thShield{display:none}.th-bar{gap:8px}}
-@media(max-width:560px){.coinline,#shieldFoot{display:none}.frow{grid-template-columns:1fr}#toasts{left:12px;right:12px;max-width:none}.foot-r{gap:8px}.foot-hire{padding:5px 8px;font-size:.39rem}}
+@media(max-width:560px){.coinline,#shieldFoot,#ghLinkFoot{display:none}.frow{grid-template-columns:1fr}#toasts{left:12px;right:12px;max-width:none}.foot-r{gap:7px}.foot-tip,.foot-hire{padding:5px 8px;font-size:.39rem!important}}
 @media(pointer:coarse){
   .icon-btn{min-width:38px;min-height:38px}
   .btn.small{min-height:34px}
@@ -411,7 +416,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   <footer id="foot">
     <small>© 2026 <span id="footerName2">Mo's Arcade</span></small>
     <span class="coinline">INSERT COIN ▸</span>
-    <div class="foot-r"><a id="hireLink" class="foot-hire" href="https://www.linkedin.com/in/mbnav/" target="_blank" rel="noopener" title="Hire Mo on LinkedIn for custom browser games & interactive web tools">HIRE ME / CUSTOM GAMES ↗</a><span class="tag lime" id="shieldFoot">SHIELD ON</span><a id="ghLinkFoot" href="https://github.com/MoNav26" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div class="foot-r"><a id="tipLink" class="foot-tip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener" title="Support Mo's Arcade on Gumroad"><span class="i-coin"></span><span>SUPPORT ↗</span></a><a id="hireLink" class="foot-hire" href="https://www.linkedin.com/in/mbnav/" target="_blank" rel="noopener" title="Hire Mo on LinkedIn for custom browser games & interactive web tools">CUSTOM GAMES ↗</a><span class="tag lime" id="shieldFoot">SHIELD ON</span><a id="ghLinkFoot" href="https://github.com/MoNav26" target="_blank" rel="noopener">GitHub ↗</a></div>
   </footer>
 </div>
 <div id="scrim"></div>
@@ -597,7 +602,7 @@ const badges=(emb?'<span class="tag lime">PLAYS HERE</span> ':'')+(g.sample?'<sp
 const playLabel=emb?'PLAY IN THE ARCADE':g.sample?'ADD YOUR REAL LINK':'PLAY ON GITHUB PAGES';
 const dshot=g.shot?`<img class="shot k0" src="${esc(g.shot)}" alt="" aria-hidden="true"><div class="shot-scrim" aria-hidden="true"></div>`:'';
 let editBtn='';
-$('#detailBody').innerHTML=`<div class="dcover" style="--hue:${hue}">${dshot}${coverSVG(g)}</div><div>${badges}</div><h2 style="color:${hue}">${esc(g.title)}</h2><p class="ddesc">${esc(g.desc)}</p><div class="meta"><div><label>GENRE</label><b>${esc(g.genre)}</b></div><div><label>YEAR</label><b>${esc(g.year)}</b></div><div><label>DIFFICULTY</label><b>${DIFF_LBL[g.diff]}</b><div style="margin-top:6px">${pipsHTML(g.diff,hue)}</div></div><div><label>VISITORS</label><b data-vis="${esc(g.id)}">${fmtVis(visCounts[g.id])}</b></div></div><div class="ctrlbox"><label>CONTROLS</label>${esc(emb?'Uses its own controls — see the game.':GENRE_CTRL[g.genre]||'Mouse / tap / keyboard')}</div>${g.sample?'<div class="notice"><b>This is a sample cabinet.</b> Point it at your real game in the Back Office — paste your GitHub Pages link and it goes live.</div>':''}<div class="urlrow"><code>${esc(emb?(g.fileName||'embedded.html')+' · '+fmtSize(g.size||0):g.url)}</code>${emb?`<button class="icon-btn small" id="dDl" aria-label="Download original file">${icon('dl')}</button>`:`<button class="icon-btn small" id="dCopy" aria-label="Copy link">${icon('copy')}</button>`}</div><div class="dacts"><button class="btn ${g.sample?'btn-o':'btn-p'}" id="dPlay">${playLabel} ${emb||g.sample?'':icon('ext')}</button><button class="btn btn-o" id="dShare" aria-label="Share this cabinet">${icon('share')} SHARE</button>${editBtn}</div><div class="dsup"><span>Want a custom game or web tool?</span><a href="https://www.linkedin.com/in/mbnav/" target="_blank" rel="noopener">Hire Mo on LinkedIn ↗</a></div>`;
+$('#detailBody').innerHTML=`<div class="dcover" style="--hue:${hue}">${dshot}${coverSVG(g)}</div><div>${badges}</div><h2 style="color:${hue}">${esc(g.title)}</h2><p class="ddesc">${esc(g.desc)}</p><div class="meta"><div><label>GENRE</label><b>${esc(g.genre)}</b></div><div><label>YEAR</label><b>${esc(g.year)}</b></div><div><label>DIFFICULTY</label><b>${DIFF_LBL[g.diff]}</b><div style="margin-top:6px">${pipsHTML(g.diff,hue)}</div></div><div><label>VISITORS</label><b data-vis="${esc(g.id)}">${fmtVis(visCounts[g.id])}</b></div></div><div class="ctrlbox"><label>CONTROLS</label>${esc(emb?'Uses its own controls — see the game.':GENRE_CTRL[g.genre]||'Mouse / tap / keyboard')}</div>${g.sample?'<div class="notice"><b>This is a sample cabinet.</b> Point it at your real game in the Back Office — paste your GitHub Pages link and it goes live.</div>':''}<div class="urlrow"><code>${esc(emb?(g.fileName||'embedded.html')+' · '+fmtSize(g.size||0):g.url)}</code>${emb?`<button class="icon-btn small" id="dDl" aria-label="Download original file">${icon('dl')}</button>`:`<button class="icon-btn small" id="dCopy" aria-label="Copy link">${icon('copy')}</button>`}</div><div class="dacts"><button class="btn ${g.sample?'btn-o':'btn-p'}" id="dPlay">${playLabel} ${emb||g.sample?'':icon('ext')}</button><button class="btn btn-o" id="dShare" aria-label="Share this cabinet">${icon('share')} SHARE</button>${editBtn}</div><div class="dsup"><span>Enjoying this cabinet?</span><span><a class="dtip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener">Tip on Gumroad ↗</a> · <a href="https://www.linkedin.com/in/mbnav/" target="_blank" rel="noopener">Custom Games ↗</a></span></div>`;
 const cp=$('#dCopy');if(cp)cp.addEventListener('click',()=>copyText(g.url));const dd=$('#dDl');if(dd)dd.addEventListener('click',()=>exportGame(g));
 $('#dShare').addEventListener('click',()=>shareLink(g.title+" — Mo's Arcade",g.desc,ARCADE_URL+'?game='+encodeURIComponent(g.id)));
 $('#dPlay').addEventListener('click',()=>{SFX.click();playGame(g)});
