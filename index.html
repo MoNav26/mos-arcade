@@ -181,9 +181,6 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;o
 .foot-tip:hover{background:rgba(255,180,58,.22);border-color:var(--amber);color:var(--ink)!important;transform:translateY(-1px)}
 .foot-hire{background:rgba(62,224,255,.1);border:1px solid rgba(62,224,255,.4);color:var(--cyan)!important}
 .foot-hire:hover{background:rgba(62,224,255,.2);border-color:var(--cyan);color:var(--ink)!important;transform:translateY(-1px)}
-.coinline{background:none;border:none;padding:4px 6px;font-family:var(--pix);font-size:.44rem;color:var(--mag);animation:blink 1.4s steps(2) infinite;transition:color .12s,transform .08s}
-.coinline:hover{color:var(--amber);animation:none;opacity:1}
-.coinline:active{transform:scale(.94)}
 #scrim{position:fixed;inset:0;z-index:1400;background:rgba(4,6,12,.74);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .26s}
 #scrim.show{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;z-index:1500;width:min(440px,100%);background:linear-gradient(180deg,#101731,#0b0f20);border-left:1px solid var(--line2);box-shadow:-30px 0 80px rgba(0,0,0,.6);transform:translateX(105%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s;display:flex;flex-direction:column}
@@ -466,7 +463,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   .cover{min-height:84px}
 }
 @media(max-width:640px){.th-title b{font-size:.8rem}#thShield{display:none}.th-bar{gap:8px}}
-@media(max-width:560px){.coinline,#shieldFoot,#ghLinkFoot{display:none}.frow{grid-template-columns:1fr}#toasts{left:12px;right:12px;max-width:none}.foot-r{gap:7px}.foot-tip,.foot-hire{padding:5px 8px;font-size:.39rem!important}.cab-modal{width:calc(100vw - 16px);max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:18px 18px 14px 14px}.cab-marq{padding:11px 12px 10px}.cab-vents{display:none}.cab-scroll{padding:10px 11px 12px;gap:10px}.cab-bezel{padding:6px;border-radius:13px}.cab-deck{padding:9px 11px}.cab-deck-top{flex-direction:column;align-items:flex-start;gap:8px}.cab-specs .ctrltxt{text-align:left;min-width:0}.coin-btn{padding:12px 12px;font-size:.58rem}.coin-sub{display:none}}
+@media(max-width:560px){#shieldFoot,#ghLinkFoot{display:none}.frow{grid-template-columns:1fr}#toasts{left:12px;right:12px;max-width:none}.foot-r{gap:7px}.foot-tip,.foot-hire{padding:5px 8px;font-size:.39rem!important}.cab-modal{width:calc(100vw - 16px);max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:18px 18px 14px 14px}.cab-marq{padding:11px 12px 10px}.cab-vents{display:none}.cab-scroll{padding:10px 11px 12px;gap:10px}.cab-bezel{padding:6px;border-radius:13px}.cab-deck{padding:9px 11px}.cab-deck-top{flex-direction:column;align-items:flex-start;gap:8px}.cab-specs .ctrltxt{text-align:left;min-width:0}.coin-btn{padding:12px 12px;font-size:.58rem}.coin-sub{display:none}}
 @media(pointer:coarse){
   .icon-btn{min-width:38px;min-height:38px}
   .btn.small{min-height:34px}
@@ -482,7 +479,8 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   .crow-r{gap:5px}
   .card h3{font-size:.82rem;margin-bottom:3px}
   .cfoot{margin-top:6px;gap:4px}
-  .btn.small{padding:7px 8px;font-size:.42rem;gap:4px}
+  .btn.small{padding:6px 6px;font-size:.35rem;gap:3px;white-space:nowrap}
+  .btn.small svg{display:none}
   .pips{gap:2px}
   .pips i{width:4px;height:4px}
   .cacts{gap:4px}
@@ -528,7 +526,6 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   </main>
   <footer id="foot">
     <small>© 2026 <span id="footerName2">Mo's Arcade</span></small>
-    <button type="button" id="insertCoinBtn" class="coinline" title="Insert coin">INSERT COIN ▸</button>
     <div class="foot-r"><a id="tipLink" class="foot-tip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener" title="Support Mo's Arcade on Gumroad"><span class="i-coin"></span><span>SUPPORT ↗</span></a><a id="hireLink" class="foot-hire" href="https://www.linkedin.com/in/mbnav/" target="_blank" rel="noopener" title="Hire Mo on LinkedIn for custom browser games & interactive web tools">CUSTOM GAMES ↗</a><span class="tag lime" id="shieldFoot">SHIELD ON</span><a id="ghLinkFoot" href="https://github.com/MoNav26" target="_blank" rel="noopener">GitHub ↗</a></div>
   </footer>
 </div>
@@ -652,7 +649,6 @@ function beep(f,d=.07,type='square',v=.16,slide=0,delay=0){if(!AC||!soundOn)retu
 const SFX={hover(){const n=performance.now();if(n-lastHover>70){lastHover=n;beep(720,.03,'square',.04)}},click(){beep(880,.05,'square',.1);beep(1320,.05,'square',.07,0,.04)},tick(){beep(520,.04,'square',.08)},coin(){beep(988,.08,'square',.16);beep(1319,.22,'square',.16,0,.08)},insertCoin(){beep(190,.035,'triangle',.16,-60,0);beep(2400,.045,'sine',.09,-550,.025);beep(1850,.04,'triangle',.07,-300,.055);beep(988,.075,'square',.15,0,.085);beep(1319,.24,'square',.15,0,.16)},bonus(){beep(1046,.06,'square',.15);beep(1318,.06,'square',.15,0,.06);beep(1568,.12,'square',.15,0,.12)},pause(){beep(440,.06,'square',.1)},undo(){beep(600,.05,'square',.1);beep(900,.07,'square',.1,0,.05)}};
 function syncSound(){$('#soundBtn').classList.toggle('on',soundOn);$('#soundBtn').setAttribute('aria-pressed',soundOn);$('.sic').innerHTML=icon(soundOn?'vol':'mute');$('#soundBtn .sl').textContent=soundOn?'ON':'OFF';if(master)master.gain.value=soundOn?.5:0}
 $('#soundBtn').addEventListener('click',()=>{audio();soundOn=!soundOn;LS.set(SKEY,soundOn?'1':'0');syncSound();if(soundOn)SFX.click()});
-$('#insertCoinBtn').addEventListener('click',()=>{audio();SFX.insertCoin()});
 addEventListener('pointerdown',audio);addEventListener('keydown',audio);syncSound();
 let lastAutoDay=isLocalDay();
 function syncSkyUI(){const day=isDayMode(),b=$('#skyBtn');if(!b)return;b.classList.toggle('night',!day);b.querySelector('.skic').innerHTML=icon(day?'sun':'moon');b.querySelector('.skl').textContent=day?'DAY':'NIGHT';b.setAttribute('aria-pressed',String(day));b.title=(skyOverride?'Previewing ':'Auto from your local time: ')+(day?'Day':'Night')+' icons — click to preview '+(day?'Night':'Day')}
@@ -678,7 +674,7 @@ function pipsHTML(d,hue){return `<span class="pips" role="img" aria-label="Diffi
 function cardHTML(g,i){const hue=HUES[g.hue]||HUES.cyan,here=g.type==='embedded';
 const badges=(here?'<span class="tag lime">PLAYS HERE</span>':'')+(g.sample?'<span class="tag blue">SAMPLE</span>':'')+(g.featured&&!here?'<span class="tag amber">★ FEATURED</span>':'');
 const shot=g.shot?`<img class="shot k${i%3}" style="--kd:-${(i*3.7).toFixed(1)}s" src="${esc(g.shot)}" alt="" aria-hidden="true" loading="eager" decoding="async"><div class="shot-scrim" aria-hidden="true"></div>`:'';
-return `<article class="card" style="--hue:${hue}" data-id="${esc(g.id)}"><div class="cover">${badges?`<div class="badges">${badges}</div>`:''}${shot}${coverSVG(g)}</div><div class="cbody"><div class="crow"><span class="g">${esc(g.genre).toUpperCase()}</span><span class="crow-r"><span class="v" data-vis="${esc(g.id)}" title="${(typeof visCounts[g.id]==='number'?visCounts[g.id].toLocaleString():'0')} cabinet visits">${icon('eye')}<b>${fmtVis(visCounts[g.id])}</b></span><span class="y">${esc(g.year)}</span></span></div><h3>${esc(g.title)}</h3><p class="desc">${esc(g.desc)}</p><div class="cfoot">${pipsHTML(g.diff,hue)}<div class="cacts"><button class="btn btn-p small" data-act="play">PLAY ${here?'':icon('ext')}</button><button class="icon-btn small" data-act="info" aria-label="Details">${icon('info')}</button></div></div></div></article>`}
+return `<article class="card" style="--hue:${hue}" data-id="${esc(g.id)}"><div class="cover">${badges?`<div class="badges">${badges}</div>`:''}${shot}${coverSVG(g)}</div><div class="cbody"><div class="crow"><span class="g">${esc(g.genre).toUpperCase()}</span><span class="crow-r"><span class="v" data-vis="${esc(g.id)}" title="${(typeof visCounts[g.id]==='number'?visCounts[g.id].toLocaleString():'0')} cabinet visits">${icon('eye')}<b>${fmtVis(visCounts[g.id])}</b></span><span class="y">${esc(g.year)}</span></span></div><h3>${esc(g.title)}</h3><p class="desc">${esc(g.desc)}</p><div class="cfoot">${pipsHTML(g.diff,hue)}<div class="cacts"><button class="btn btn-p small" data-act="play">INSERT COIN ${here?'':icon('ext')}</button><button class="icon-btn small" data-act="info" aria-label="Details">${icon('info')}</button></div></div></div></article>`}
 function renderChips(){const counts={All:state.games.length};state.games.forEach(g=>counts[g.genre]=(counts[g.genre]||0)+1);if(filters.genre!=='All'&&!counts[filters.genre])filters.genre='All';
 $('#chips').innerHTML=Object.keys(counts).map(k=>`<button class="chip ${filters.genre===k?'on':''}" aria-pressed="${filters.genre===k}" data-g="${esc(k)}">${esc(k).toUpperCase()} <span class="n">${counts[k]}</span></button>`).join('')}
 function renderGrid(){renderChips();const l=filtered(),n=l.length,grid=$('#grid');
@@ -697,7 +693,7 @@ $('#shareBtn').addEventListener('click',()=>shareLink(state.settings.name||"Mo's
 
 let tiltCard=null;
 $('#grid').addEventListener('click',e=>{const card=e.target.closest('.card');if(!card)return;const g=byId(card.dataset.id);if(!g)return;const act=e.target.closest('[data-act]')?.dataset.act;
-if(act==='play'){SFX.click();playGame(g)}else{SFX.click();openDetail(g.id)}});
+if(act==='play'){audio();SFX.insertCoin();playGame(g)}else{SFX.click();openDetail(g.id)}});
 $('#grid').addEventListener('pointermove',e=>{if(COARSE||RM)return;const card=e.target.closest('.card');if(tiltCard&&tiltCard!==card){tiltCard.style.transform='';tiltCard=null}if(!card)return;tiltCard=card;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(750px) rotateX(${(-y*4).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg) translateY(-3px)`});
 $('#grid').addEventListener('pointerleave',()=>{if(tiltCard){tiltCard.style.transform='';tiltCard=null}});
 $('#grid').addEventListener('pointerover',e=>{const c=e.target.closest('.card');if(c&&c!==tiltCard)SFX.hover()});
