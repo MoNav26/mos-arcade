@@ -135,6 +135,18 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;o
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:clamp(10px,1.4vw,18px);align-content:start}
 .card{position:relative;display:flex;flex-direction:column;min-height:0;border:1px solid var(--line2);border-radius:var(--rad);background:linear-gradient(180deg,var(--bg2),var(--panel2));overflow:hidden;cursor:pointer;transition:transform .16s ease-out,border-color .25s,box-shadow .25s;will-change:transform}
 .card:hover{border-color:var(--hue,var(--cyan));box-shadow:0 12px 32px rgba(0,0,0,.5),0 0 22px color-mix(in srgb,var(--hue,var(--cyan)) 26%,transparent)}
+.card.dragging{opacity:.42;transform:scale(.97)!important}
+.card.drag-over{border-color:var(--amber)!important;box-shadow:0 0 0 2px var(--amber),0 10px 28px rgba(255,180,58,.3)!important}
+#reorderBtn{width:auto;padding:0 10px;height:36px;color:var(--mut);border-color:var(--line2)}
+#reorderBtn .rl{font-family:var(--pix);font-size:.44rem}
+#reorderBtn.on{color:var(--amber);border-color:var(--amber);background:rgba(255,180,58,.14);box-shadow:0 0 12px rgba(255,180,58,.24)}
+.ord-bar{position:absolute;top:7px;right:7px;z-index:4;display:none;align-items:center;gap:4px;padding:3px;border-radius:9px;background:rgba(7,9,18,.84);border:1px solid rgba(255,180,58,.5);backdrop-filter:blur(6px)}
+#grid.reordering .ord-bar{display:flex}
+#grid.reordering .card{cursor:grab}
+.ord-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#f2eee3;transition:.15s}
+.ord-btn:hover{background:var(--amber);color:#070912;border-color:var(--amber)}
+.ord-btn:disabled{opacity:.28;pointer-events:none}
+.ord-btn svg{width:13px;height:13px}
 .cover{position:relative;flex:1 1 0;min-height:92px;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--hue,var(--cyan)) 22%,#080b16),#080b16 78%)}
 .cover svg,.dcover svg{position:relative;z-index:2}
 .cover svg{width:100%;height:100%}
@@ -467,8 +479,8 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   #siteVisPill .vl{display:none}
   #siteVisPill{flex:0 0 auto;padding:6px 8px;gap:4px;font-size:.42rem}
   .nav-act{gap:5px}
-  #surprise .bl,#managerBtn .sl,#soundBtn .sl,#skyBtn .skl{display:none}
-  #surprise,#managerBtn,#soundBtn,#skyBtn{width:36px;padding:0}
+  #surprise .bl,#managerBtn .sl,#soundBtn .sl,#skyBtn .skl,#reorderBtn .rl{display:none}
+  #surprise,#managerBtn,#soundBtn,#skyBtn,#reorderBtn{width:36px;padding:0}
   #controls{flex-wrap:wrap;gap:8px;padding:8px 12px}
   .search{flex:1 1 130px;min-width:0}
   .selectwrap{flex:0 0 auto}
@@ -607,7 +619,8 @@ html[data-sky="day"] .tag.blue{background:rgba(37,99,235,.1);color:#1d4ed8;box-s
   </header>
   <div id="controls">
     <div class="search"><span class="i-search"></span><input id="search" type="text" placeholder="Search cabinets… (/)" aria-label="Search games"></div>
-    <div class="selectwrap"><select id="sortSel" aria-label="Sort games"><option value="featured">Featured</option><option value="popular">Most visited</option><option value="az">Title A–Z</option><option value="diff">Hardest</option><option value="year">Newest</option></select><span class="i-chev"></span></div>
+    <div class="selectwrap"><select id="sortSel" aria-label="Sort games"><option value="custom">Custom order</option><option value="popular">Most visited</option><option value="az">Title A–Z</option><option value="diff">Hardest</option><option value="year">Newest</option></select><span class="i-chev"></span></div>
+    <button id="reorderBtn" class="icon-btn" aria-pressed="false" title="Reorder cabinets (or drag & drop any cabinet)" aria-label="Reorder cabinets"><span class="i-grip"></span><span class="rl">REORDER</span></button>
     <div id="chips" role="group" aria-label="Filter by genre"></div>
     <span id="count"></span>
   </div>
@@ -631,7 +644,7 @@ html[data-sky="day"] .tag.blue{background:rgba(37,99,235,.1);color:#1d4ed8;box-s
 <div id="toasts" aria-live="polite"></div>
 <noscript><div style="position:fixed;inset:auto 0 0 0;background:#ffb43a;color:#1a1002;padding:14px;text-align:center;font-family:sans-serif;z-index:3000">Enable JavaScript to power the arcade.</div></noscript>
 <script type="application/json" id="arcade-data">
-{"settings":{"name":"Mo's Arcade","tagline":"AI-made browser games. No installs — insert coin.","user":"monav26","profile":"https://github.com/MoNav26","shield":{"on":true,"ctx":true,"keys":true,"mark":true}},"games":[{"id":"gaon-banao","title":"Gaon Banao","genre":"Strategy","desc":"Pakistani isometric village builder with 10 heritage buildings, Mughal and Watercolor styles, folk soundtrack, and Urdu/English support.","year":2026,"diff":2,"hue":"amber","sprite":"gaon-banao","shot":"assets/shots/gaon-banao.jpg","url":"https://monav26.github.io/gaon-banao/","featured":true},{"id":"cozy-golf","title":"Cozy Golf","genre":"Casual","desc":"Isometric and top-down golf resort designer, tycoon sim, and playable championship golf game in a single HTML5 file.","year":2026,"diff":2,"hue":"lime","sprite":"cozy-golf","shot":"assets/shots/cozy-golf.jpg","url":"https://monav26.github.io/cozy-golf/"},{"id":"privateer-3d","title":"Privateer 3D","genre":"Action","desc":"3D arcade naval combat across 10 seas and 500 voyages with 6 rigging traditions, fort sieges, boarding, and dynamic weather.","year":2026,"diff":4,"hue":"cyan","sprite":"privateer-3d","shot":"assets/shots/privateer-3d.jpg","url":"https://monav26.github.io/privateer-3d/"},{"id":"boots-on-the-ground","title":"Boots on the Ground","genre":"Adventure","desc":"Archaeological field-survey and excavation sim with dual 2D top-down and 2.5D isometric diorama views across five ancient concessions.","year":2026,"diff":3,"hue":"teal","sprite":"boots-on-the-ground","shot":"assets/shots/boots-on-the-ground.jpg","url":"https://monav26.github.io/boots-on-the-ground/"},{"id":"parsec-3d","title":"Parsec 3D","genre":"Arcade","desc":"Offline 3D space-combat shooter with 42 ships, 500 missions, 10 sectors, 9 modes, and keyboard, mouse, gamepad, or touch controls.","year":2026,"diff":4,"hue":"mag","sprite":"parsec-3d","shot":"assets/shots/parsec-3d.jpg","url":"https://monav26.github.io/parsec-3d/"},{"id":"mimar","title":"MIMAR","genre":"Puzzle","desc":"Full-featured offline-capable 2D/3D architectural designer app with live 3D editing, CDA/DHA/LDA bylaw checks, RCC/brick structure, cost estimation, and PDF/DXF/IFC/3D export.","year":2026,"diff":1,"hue":"red","sprite":"mimar","shot":"assets/shots/mimar.jpg","url":"https://monav26.github.io/mimar/"},{"id":"shahzada","title":"Shahzada","genre":"Action","desc":"Mughal cinematic action-platformer across 12 stages and horseback Royal Rides, with toggleable 2D/3D mode, sword combat, and procedural soundtrack.","year":2026,"diff":3,"hue":"violet","sprite":"shahzada","shot":"assets/shots/shahzada.jpg","url":"https://monav26.github.io/shahzada/"}]}
+{"settings":{"name":"Mo's Arcade","tagline":"AI-made browser games. No installs — insert coin.","user":"monav26","profile":"https://github.com/MoNav26","shield":{"on":true,"ctx":true,"keys":true,"mark":true}},"games":[{"id":"gaon-banao","title":"Gaon Banao","genre":"Strategy","desc":"Pakistani isometric village builder with 10 heritage buildings, Mughal and Watercolor styles, folk soundtrack, and Urdu/English support.","year":2026,"diff":2,"hue":"amber","sprite":"gaon-banao","shot":"assets/shots/gaon-banao.jpg","url":"https://monav26.github.io/gaon-banao/"},{"id":"cozy-golf","title":"Cozy Golf","genre":"Casual","desc":"Isometric and top-down golf resort designer, tycoon sim, and playable championship golf game in a single HTML5 file.","year":2026,"diff":2,"hue":"lime","sprite":"cozy-golf","shot":"assets/shots/cozy-golf.jpg","url":"https://monav26.github.io/cozy-golf/"},{"id":"privateer-3d","title":"Privateer 3D","genre":"Action","desc":"3D arcade naval combat across 10 seas and 500 voyages with 6 rigging traditions, fort sieges, boarding, and dynamic weather.","year":2026,"diff":4,"hue":"cyan","sprite":"privateer-3d","shot":"assets/shots/privateer-3d.jpg","url":"https://monav26.github.io/privateer-3d/"},{"id":"boots-on-the-ground","title":"Boots on the Ground","genre":"Adventure","desc":"Archaeological field-survey and excavation sim with dual 2D top-down and 2.5D isometric diorama views across five ancient concessions.","year":2026,"diff":3,"hue":"teal","sprite":"boots-on-the-ground","shot":"assets/shots/boots-on-the-ground.jpg","url":"https://monav26.github.io/boots-on-the-ground/"},{"id":"parsec-3d","title":"Parsec 3D","genre":"Arcade","desc":"Offline 3D space-combat shooter with 42 ships, 500 missions, 10 sectors, 9 modes, and keyboard, mouse, gamepad, or touch controls.","year":2026,"diff":4,"hue":"mag","sprite":"parsec-3d","shot":"assets/shots/parsec-3d.jpg","url":"https://monav26.github.io/parsec-3d/"},{"id":"mimar","title":"MIMAR","genre":"Puzzle","desc":"Full-featured offline-capable 2D/3D architectural designer app with live 3D editing, CDA/DHA/LDA bylaw checks, RCC/brick structure, cost estimation, and PDF/DXF/IFC/3D export.","year":2026,"diff":1,"hue":"red","sprite":"mimar","shot":"assets/shots/mimar.jpg","url":"https://monav26.github.io/mimar/"},{"id":"shahzada","title":"Shahzada","genre":"Action","desc":"Mughal cinematic action-platformer across 12 stages and horseback Royal Rides, with toggleable 2D/3D mode, sword combat, and procedural soundtrack.","year":2026,"diff":3,"hue":"violet","sprite":"shahzada","shot":"assets/shots/shahzada.jpg","url":"https://monav26.github.io/shahzada/"}]}
 </script>
 <script>
 
@@ -759,33 +772,50 @@ if(s.name!==lastName){lastName=s.name;buildHeroTitle(!renderMeta.done);$('#foote
 $('#heroTag').textContent=s.tagline;$('#ghLink').href=prof;$('#ghLinkFoot').href=prof;
 
 $('#statGames').textContent=state.games.length;renderMeta.done=true}
-const filters={q:'',genre:'All',sort:'featured'};
+const ORDER_KEY='mosArcadeOrder';
+function applySavedOrder(){try{const ids=JSON.parse(LS.get(ORDER_KEY)||'null');if(!Array.isArray(ids)||!ids.length)return;const map=new Map(state.games.map(g=>[g.id,g]));const out=[];ids.forEach(id=>{if(map.has(id)){out.push(map.get(id));map.delete(id)}});map.forEach(g=>out.push(g));if(out.length===state.games.length)state.games=out}catch(e){}}
+function saveOrder(){LS.set(ORDER_KEY,JSON.stringify(state.games.map(g=>g.id)));}
+applySavedOrder();
+const filters={q:'',genre:'All',sort:'custom'};
+let reorderMode=false;
+function setReorderMode(on){reorderMode=!!on;const b=$('#reorderBtn');if(b){b.classList.toggle('on',reorderMode);b.setAttribute('aria-pressed',String(reorderMode))}$('#grid').classList.toggle('reordering',reorderMode);if(reorderMode){if(filters.sort!=='custom'){filters.sort='custom';$('#sortSel').value='custom'}if(filters.genre!=='All'||filters.q){filters.genre='All';filters.q='';$('#search').value=''}renderGrid()}}
+function moveGameById(fromId,toId){const fi=state.games.findIndex(g=>g.id===fromId),ti=state.games.findIndex(g=>g.id===toId);if(fi<0||ti<0||fi===ti)return;const[it]=state.games.splice(fi,1);state.games.splice(ti,0,it);filters.sort='custom';$('#sortSel').value='custom';saveOrder();renderGrid();SFX.tick()}
+function nudgeGame(id,dir){const i=state.games.findIndex(g=>g.id===id),ni=i+dir;if(i<0||ni<0||ni>=state.games.length)return;const[it]=state.games.splice(i,1);state.games.splice(ni,0,it);filters.sort='custom';$('#sortSel').value='custom';saveOrder();renderGrid();SFX.tick()}
 function filtered(){let l=state.games.filter(g=>(filters.genre==='All'||g.genre===filters.genre)&&(!filters.q||(g.title+' '+g.desc+' '+g.genre).toLowerCase().includes(filters.q)));
 if(filters.sort==='popular')l=[...l].sort((a,b)=>(visCounts[b.id]||0)-(visCounts[a.id]||0));if(filters.sort==='az')l=[...l].sort((a,b)=>a.title.localeCompare(b.title));if(filters.sort==='diff')l=[...l].sort((a,b)=>b.diff-a.diff);if(filters.sort==='year')l=[...l].sort((a,b)=>b.year-a.year);return l}
 function pipsHTML(d,hue){return `<span class="pips" role="img" aria-label="Difficulty: ${DIFF_LBL[d]} of 5" title="Difficulty: ${DIFF_LBL[d]}" style="--hue:${hue}">${[1,2,3,4,5].map(i=>`<i class="${i<=d?'on':''}"></i>`).join('')}</span>`}
-function cardHTML(g,i){const hue=HUES[g.hue]||HUES.cyan,here=g.type==='embedded';
-const badges=(here?'<span class="tag lime">PLAYS HERE</span>':'')+(g.sample?'<span class="tag blue">SAMPLE</span>':'')+(g.featured&&!here?'<span class="tag amber">★ FEATURED</span>':'');
+function cardHTML(g,i,total){const hue=HUES[g.hue]||HUES.cyan,here=g.type==='embedded';
+const badges=(here?'<span class="tag lime">PLAYS HERE</span>':'')+(g.sample?'<span class="tag blue">SAMPLE</span>':'');
 const shot=g.shot?`<img class="shot k${i%3}" style="--kd:-${(i*3.7).toFixed(1)}s" src="${esc(g.shot)}" alt="" aria-hidden="true" loading="eager" decoding="async"><div class="shot-scrim" aria-hidden="true"></div>`:'';
-return `<article class="card" style="--hue:${hue}" data-id="${esc(g.id)}"><div class="cover">${badges?`<div class="badges">${badges}</div>`:''}${shot}${coverSVG(g)}</div><div class="cbody"><div class="crow"><span class="g">${esc(g.genre).toUpperCase()}</span><span class="crow-r"><span class="v" data-vis="${esc(g.id)}" title="${(typeof visCounts[g.id]==='number'?visCounts[g.id].toLocaleString():'0')} cabinet visits">${icon('eye')}<b>${fmtVis(visCounts[g.id])}</b></span><span class="y">${esc(g.year)}</span></span></div><h3>${esc(g.title)}</h3><p class="desc">${esc(g.desc)}</p><div class="cfoot">${pipsHTML(g.diff,hue)}<div class="cacts"><button class="btn btn-p small" data-act="play">INSERT COIN ${here?'':icon('ext')}</button><button class="icon-btn small" data-act="info" aria-label="Details">${icon('info')}</button></div></div></div></article>`}
+const ordBar=`<div class="ord-bar"><button type="button" class="ord-btn" data-act="move-prev" ${i===0?'disabled':''} aria-label="Move ${esc(g.title)} earlier">${icon('left')}</button><button type="button" class="ord-btn" data-act="move-next" ${i===total-1?'disabled':''} aria-label="Move ${esc(g.title)} later">${icon('right')}</button></div>`;
+return `<article class="card" style="--hue:${hue}" data-id="${esc(g.id)}" draggable="true"><div class="cover">${badges?`<div class="badges">${badges}</div>`:''}${ordBar}${shot}${coverSVG(g)}</div><div class="cbody"><div class="crow"><span class="g">${esc(g.genre).toUpperCase()}</span><span class="crow-r"><span class="v" data-vis="${esc(g.id)}" title="${(typeof visCounts[g.id]==='number'?visCounts[g.id].toLocaleString():'0')} cabinet visits">${icon('eye')}<b>${fmtVis(visCounts[g.id])}</b></span><span class="y">${esc(g.year)}</span></span></div><h3>${esc(g.title)}</h3><p class="desc">${esc(g.desc)}</p><div class="cfoot">${pipsHTML(g.diff,hue)}<div class="cacts"><button class="btn btn-p small" data-act="play">INSERT COIN ${here?'':icon('ext')}</button><button class="icon-btn small" data-act="info" aria-label="Details">${icon('info')}</button></div></div></div></article>`}
 function renderChips(){const counts={All:state.games.length};state.games.forEach(g=>counts[g.genre]=(counts[g.genre]||0)+1);if(filters.genre!=='All'&&!counts[filters.genre])filters.genre='All';
 $('#chips').innerHTML=Object.keys(counts).map(k=>`<button class="chip ${filters.genre===k?'on':''}" aria-pressed="${filters.genre===k}" data-g="${esc(k)}">${esc(k).toUpperCase()} <span class="n">${counts[k]}</span></button>`).join('')}
 function renderGrid(){renderChips();const l=filtered(),n=l.length,grid=$('#grid');
 grid.dataset.cols=n<=1?1:n===2?2:n===3?3:n===4?2:n<=6?3:n<=8?4:0;
-grid.innerHTML=l.map((g,i)=>cardHTML(g,i)).join('');
+grid.innerHTML=l.map((g,i)=>cardHTML(g,i,n)).join('');
 $('#count').textContent=n+' / '+state.games.length;$('#empty').hidden=n>0;
 }
 $('#chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;filters.genre=c.dataset.g;SFX.tick();renderGrid()});
 $('#search').addEventListener('input',debounce(e=>{filters.q=e.target.value.trim().toLowerCase();renderGrid()},120));
-$('#sortSel').addEventListener('change',e=>{filters.sort=e.target.value;SFX.tick();renderGrid()});
+$('#sortSel').addEventListener('change',e=>{filters.sort=e.target.value;if(filters.sort!=='custom'&&reorderMode)setReorderMode(false);SFX.tick();renderGrid()});
+$('#reorderBtn').addEventListener('click',()=>{setReorderMode(!reorderMode);SFX.tick();if(reorderMode)toast('Reorder mode on — drag cabinets or tap arrows.','info')});
 $('#emptyClear').addEventListener('click',()=>{filters.q='';filters.genre='All';$('#search').value='';SFX.click();renderGrid()});
 $('#surprise').addEventListener('click',()=>{const l=filtered();if(!l.length)return toast('No cabinets to pick from.','warn');SFX.coin();openDetail(l[Math.floor(Math.random()*l.length)].id)});
 const ARCADE_URL='https://monav26.github.io/mos-arcade/';
 function shareLink(title,text,url){if(navigator.share){navigator.share({title,text,url}).then(()=>SFX.tick()).catch(e=>{if(e&&e.name!=='AbortError')copyText(url)})}else copyText(url)}
 $('#shareBtn').addEventListener('click',()=>shareLink(state.settings.name||"Mo's Arcade",state.settings.tagline||'7 AI-made browser games — press start.',ARCADE_URL));
 
-let tiltCard=null;
+let tiltCard=null,dragCardId=null;
 $('#grid').addEventListener('click',e=>{const card=e.target.closest('.card');if(!card)return;const g=byId(card.dataset.id);if(!g)return;const act=e.target.closest('[data-act]')?.dataset.act;
-if(act==='play'){audio();SFX.insertCoin();playGame(g)}else{SFX.click();openDetail(g.id)}});
+if(act==='move-prev'){e.stopPropagation();nudgeGame(g.id,-1);return}
+if(act==='move-next'){e.stopPropagation();nudgeGame(g.id,1);return}
+if(act==='play'){audio();SFX.insertCoin();playGame(g)}else if(!reorderMode){SFX.click();openDetail(g.id)}});
+$('#grid').addEventListener('dragstart',e=>{const card=e.target.closest('.card');if(!card||e.target.closest('button,a'))return;dragCardId=card.dataset.id;card.classList.add('dragging');if(e.dataTransfer){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragCardId)}});
+$('#grid').addEventListener('dragover',e=>{if(!dragCardId)return;const card=e.target.closest('.card');if(!card||card.dataset.id===dragCardId)return;e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect='move';$$('#grid .card.drag-over').forEach(c=>{if(c!==card)c.classList.remove('drag-over')});card.classList.add('drag-over')});
+$('#grid').addEventListener('dragleave',e=>{const card=e.target.closest('.card');if(card&&!card.contains(e.relatedTarget))card.classList.remove('drag-over')});
+$('#grid').addEventListener('drop',e=>{if(!dragCardId)return;const card=e.target.closest('.card');if(!card)return;e.preventDefault();card.classList.remove('drag-over');const targetId=card.dataset.id;const srcId=dragCardId;dragCardId=null;if(srcId&&targetId&&srcId!==targetId)moveGameById(srcId,targetId)});
+$('#grid').addEventListener('dragend',()=>{dragCardId=null;$$('#grid .card.dragging,#grid .card.drag-over').forEach(c=>c.classList.remove('dragging','drag-over'))});
 $('#grid').addEventListener('pointermove',e=>{if(COARSE||RM)return;const card=e.target.closest('.card');if(tiltCard&&tiltCard!==card){tiltCard.style.transform='';tiltCard=null}if(!card)return;tiltCard=card;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(750px) rotateX(${(-y*4).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg) translateY(-3px)`});
 $('#grid').addEventListener('pointerleave',()=>{if(tiltCard){tiltCard.style.transform='';tiltCard=null}});
 $('#grid').addEventListener('pointerover',e=>{const c=e.target.closest('.card');if(c&&c!==tiltCard)SFX.hover()});
@@ -803,7 +833,7 @@ function openDetail(id){const g=byId(id);if(!g)return;detailId=id;const hue=HUES
 const modal=$('#detail');modal.style.setProperty('--hue',hue);
 $('#cabTitle').textContent=g.title;
 $('#cabSub').innerHTML=`<span class="g">${esc(g.genre).toUpperCase()}</span><span>·</span><span>${esc(g.year)}</span><span>·</span><span class="v" data-vis="${esc(g.id)}">${icon('eye')}<b>${fmtVis(visCounts[g.id])}</b></span>`;
-const badges=(emb?'<span class="tag lime">PLAYS HERE</span> ':'')+(g.sample?'<span class="tag blue">SAMPLE</span> ':'')+(g.featured?'<span class="tag amber">★ FEATURED</span>':'');
+const badges=(emb?'<span class="tag lime">PLAYS HERE</span> ':'')+(g.sample?'<span class="tag blue">SAMPLE</span> ':'');
 const coinLabel=g.sample?'ADD REAL LINK':'INSERT COIN';
 const coinSub=emb?'PLAY HERE':g.sample?'SETUP':'START ↗';
 const dshot=g.shot?`<img class="shot k0" src="${esc(g.shot)}" alt="" aria-hidden="true"><div class="shot-scrim" aria-hidden="true"></div>`:'';
@@ -824,7 +854,7 @@ const editable=t=>t&&t.closest&&t.closest('input,textarea,select,[contenteditabl
 let shNoteAt=0;
 function shNote(){const n=performance.now();if(n-shNoteAt>4000){shNoteAt=n;toast('Shield blocked that shortcut.','info')}}
 document.addEventListener('contextmenu',e=>{const sh=state.settings.shield;if(sh.on&&sh.ctx&&!editable(e.target))e.preventDefault()},true);
-document.addEventListener('dragstart',e=>{const sh=state.settings.shield;if(sh.on&&sh.ctx&&!editable(e.target)&&!e.target.closest('.mg-row'))e.preventDefault()},true);
+document.addEventListener('dragstart',e=>{const sh=state.settings.shield;if(sh.on&&sh.ctx&&!editable(e.target)&&!e.target.closest('.mg-row,.card'))e.preventDefault()},true);
 document.addEventListener('selectstart',e=>{const sh=state.settings.shield;if(sh.on&&sh.ctx&&!editable(e.target))e.preventDefault()},true);
 document.addEventListener('keydown',e=>{const sh=state.settings.shield;if(!sh.on||!sh.keys||editable(e.target))return;const k=(e.key||'').toLowerCase(),mod=e.ctrlKey||e.metaKey;
 if(e.key==='F12'||(mod&&!e.shiftKey&&['s','u','p','c','x'].includes(k))||(mod&&e.shiftKey&&['i','j','c'].includes(k))){e.preventDefault();e.stopPropagation();shNote()}},true);
