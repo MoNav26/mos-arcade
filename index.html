@@ -185,7 +185,9 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;o
 .dsup a{color:var(--cyan);font-weight:600}
 .dsup a.dtip{color:var(--amber)}
 .dsup a:hover{text-decoration:underline}
-.coinline{font-family:var(--pix);font-size:.44rem;color:var(--mag);animation:blink 1.4s steps(2) infinite}
+.coinline{background:none;border:none;padding:4px 6px;font-family:var(--pix);font-size:.44rem;color:var(--mag);animation:blink 1.4s steps(2) infinite;transition:color .12s,transform .08s}
+.coinline:hover{color:var(--amber);animation:none;opacity:1}
+.coinline:active{transform:scale(.94)}
 #scrim{position:fixed;inset:0;z-index:1400;background:rgba(4,6,12,.66);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
 #scrim.show{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;z-index:1500;width:min(440px,100%);background:linear-gradient(180deg,#101731,#0b0f20);border-left:1px solid var(--line2);box-shadow:-30px 0 80px rgba(0,0,0,.6);transform:translateX(105%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s;display:flex;flex-direction:column}
@@ -415,7 +417,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   </main>
   <footer id="foot">
     <small>© 2026 <span id="footerName2">Mo's Arcade</span></small>
-    <span class="coinline">INSERT COIN ▸</span>
+    <button type="button" id="insertCoinBtn" class="coinline" title="Insert coin">INSERT COIN ▸</button>
     <div class="foot-r"><a id="tipLink" class="foot-tip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener" title="Support Mo's Arcade on Gumroad"><span class="i-coin"></span><span>SUPPORT ↗</span></a><a id="hireLink" class="foot-hire" href="https://www.linkedin.com/in/mbnav/" target="_blank" rel="noopener" title="Hire Mo on LinkedIn for custom browser games & interactive web tools">CUSTOM GAMES ↗</a><span class="tag lime" id="shieldFoot">SHIELD ON</span><a id="ghLinkFoot" href="https://github.com/MoNav26" target="_blank" rel="noopener">GitHub ↗</a></div>
   </footer>
 </div>
@@ -536,9 +538,10 @@ visFetch('hit','cab-'+slugify(g.id),true).then(v=>{if(typeof v==='number'){visCo
 let AC=null,master=null,soundOn=LS.get(SKEY)!=='0',lastHover=0;
 function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=soundOn?.5:0;master.connect(AC.destination)}catch(e){}}if(AC&&AC.state==='suspended')AC.resume()}
 function beep(f,d=.07,type='square',v=.16,slide=0,delay=0){if(!AC||!soundOn)return;const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)}
-const SFX={hover(){const n=performance.now();if(n-lastHover>70){lastHover=n;beep(720,.03,'square',.04)}},click(){beep(880,.05,'square',.1);beep(1320,.05,'square',.07,0,.04)},tick(){beep(520,.04,'square',.08)},coin(){beep(988,.08,'square',.16);beep(1319,.22,'square',.16,0,.08)},bonus(){beep(1046,.06,'square',.15);beep(1318,.06,'square',.15,0,.06);beep(1568,.12,'square',.15,0,.12)},pause(){beep(440,.06,'square',.1)},undo(){beep(600,.05,'square',.1);beep(900,.07,'square',.1,0,.05)}};
+const SFX={hover(){const n=performance.now();if(n-lastHover>70){lastHover=n;beep(720,.03,'square',.04)}},click(){beep(880,.05,'square',.1);beep(1320,.05,'square',.07,0,.04)},tick(){beep(520,.04,'square',.08)},coin(){beep(988,.08,'square',.16);beep(1319,.22,'square',.16,0,.08)},insertCoin(){beep(190,.035,'triangle',.16,-60,0);beep(2400,.045,'sine',.09,-550,.025);beep(1850,.04,'triangle',.07,-300,.055);beep(988,.075,'square',.15,0,.085);beep(1319,.24,'square',.15,0,.16)},bonus(){beep(1046,.06,'square',.15);beep(1318,.06,'square',.15,0,.06);beep(1568,.12,'square',.15,0,.12)},pause(){beep(440,.06,'square',.1)},undo(){beep(600,.05,'square',.1);beep(900,.07,'square',.1,0,.05)}};
 function syncSound(){$('#soundBtn').classList.toggle('on',soundOn);$('#soundBtn').setAttribute('aria-pressed',soundOn);$('.sic').innerHTML=icon(soundOn?'vol':'mute');$('#soundBtn .sl').textContent=soundOn?'ON':'OFF';if(master)master.gain.value=soundOn?.5:0}
 $('#soundBtn').addEventListener('click',()=>{audio();soundOn=!soundOn;LS.set(SKEY,soundOn?'1':'0');syncSound();if(soundOn)SFX.click()});
+$('#insertCoinBtn').addEventListener('click',()=>{audio();SFX.insertCoin()});
 addEventListener('pointerdown',audio);addEventListener('keydown',audio);syncSound();
 let lastAutoDay=isLocalDay();
 function syncSkyUI(){const day=isDayMode(),b=$('#skyBtn');if(!b)return;b.classList.toggle('night',!day);b.querySelector('.skic').innerHTML=icon(day?'sun':'moon');b.querySelector('.skl').textContent=day?'DAY':'NIGHT';b.setAttribute('aria-pressed',String(day));b.title=(skyOverride?'Previewing ':'Auto from your local time: ')+(day?'Day':'Night')+' icons — click to preview '+(day?'Night':'Day')}
