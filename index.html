@@ -489,8 +489,8 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   .card{min-height:200px}
   .cover{min-height:84px}
 }
-@media(max-width:640px){.th-title b{font-size:.8rem}#thShield,#ghLink{display:none}.th-bar{gap:8px}}
-@media(max-width:560px){#shieldFoot,#ghLinkFoot{display:none}.frow{grid-template-columns:1fr}#toasts{left:12px;right:12px;max-width:none}.foot-r{gap:7px}.foot-tip,.foot-hire{padding:5px 8px;font-size:.39rem!important}.cab-modal{width:calc(100vw - 16px);max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:18px 18px 14px 14px}.cab-marq{padding:11px 12px 10px}.cab-vents{display:none}.cab-scroll{padding:10px 11px 12px;gap:10px}.cab-bezel{padding:6px;border-radius:13px}.cab-deck{padding:9px 11px}.cab-deck-top{flex-direction:column;align-items:flex-start;gap:8px}.cab-specs .ctrltxt{text-align:left;min-width:0}.coin-btn{padding:12px 12px;font-size:.58rem}.coin-sub{display:none}}
+@media(max-width:640px){.th-title b{font-size:.8rem}#thShield{display:none}.th-bar{gap:8px}}
+@media(max-width:560px){#shieldFoot{display:none}.frow{grid-template-columns:1fr}#toasts{left:12px;right:12px;max-width:none}.foot-r{gap:7px}.foot-tip,.foot-hire{padding:5px 8px;font-size:.39rem!important}.cab-modal{width:calc(100vw - 16px);max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:18px 18px 14px 14px}.cab-marq{padding:11px 12px 10px}.cab-vents{display:none}.cab-scroll{padding:10px 11px 12px;gap:10px}.cab-bezel{padding:6px;border-radius:13px}.cab-deck{padding:9px 11px}.cab-deck-top{flex-direction:column;align-items:flex-start;gap:8px}.cab-specs .ctrltxt{text-align:left;min-width:0}.coin-btn{padding:12px 12px;font-size:.58rem}.coin-sub{display:none}}
 @media(pointer:coarse){
   .icon-btn{min-width:38px;min-height:38px}
   .btn.small{min-height:34px}
@@ -617,7 +617,6 @@ html[data-sky="day"] .tag.blue{background:rgba(37,99,235,.1);color:#1d4ed8;box-s
       
       <button id="surprise" class="icon-btn" title="Pick a random cabinet" aria-label="Surprise me"><span class="i-dice"></span><span class="bl">SURPRISE</span></button>
       <button id="shareBtn" class="icon-btn" title="Share Mo's Arcade" aria-label="Share Mo's Arcade"><span class="i-share"></span></button>
-      <a id="ghLink" class="icon-btn" href="https://github.com/MoNav26" target="_blank" rel="noopener" title="GitHub profile" aria-label="GitHub profile"><span class="i-code"></span></a>
       <button id="skyBtn" class="icon-btn" title="Auto icon theme from your local time — click to preview Day/Night" aria-label="Toggle day or night icons"><span class="skic"></span><span class="skl">DAY</span></button>
       <button id="soundBtn" class="icon-btn on" aria-pressed="true" title="Toggle all arcade sound"><span class="sic"></span><span class="sl">ON</span></button>
       
@@ -637,7 +636,7 @@ html[data-sky="day"] .tag.blue{background:rgba(37,99,235,.1);color:#1d4ed8;box-s
   </main>
   <footer id="foot">
     <small>© 2026 <span id="footerName2">Mo's Arcade</span></small>
-    <div class="foot-r"><a id="tipLink" class="foot-tip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener" title="Support Mo's Arcade on Gumroad"><span class="i-coin"></span><span>SUPPORT ↗</span></a><span class="tag lime" id="shieldFoot">SHIELD ON</span><a id="ghLinkFoot" href="https://github.com/MoNav26" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div class="foot-r"><a id="tipLink" class="foot-tip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener" title="Support Mo's Arcade on Gumroad"><span class="i-coin"></span><span>SUPPORT ↗</span></a><span class="tag lime" id="shieldFoot">SHIELD ON</span></div>
   </footer>
 </div>
 <div id="scrim"></div>
@@ -780,7 +779,7 @@ function buildHeroTitle(anim){const name=state.settings.name||"Mo's Arcade";$('#
 $('#heroTitle').innerHTML=name.split(' ').map(w=>`<span class="w">${[...w].map(c=>`<span style="--li:${li++};${anim?'':'animation:none'}">${esc(c)}</span>`).join('')}</span>`).join('')}
 function renderMeta(){const s=state.settings,prof=safeHttpUrl(s.profile,'https://github.com/'+(s.user||'MoNav26'));
 if(s.name!==lastName){lastName=s.name;buildHeroTitle(!renderMeta.done);$('#footerName2').textContent=s.name;document.title=s.name+' — AI-made browser games'}
-$('#heroTag').textContent=s.tagline;$('#ghLink').href=prof;$('#ghLinkFoot').href=prof;
+$('#heroTag').textContent=s.tagline;
 
 $('#statGames').textContent=state.games.length;renderMeta.done=true}
 const ORDER_KEY='mosArcadeOrder';
