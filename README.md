@@ -4,7 +4,7 @@
 
 [![Mo's Arcade Preview](assets/og-preview.png)](https://monav26.github.io/mos-arcade/)
 
-**Mo's Arcade** is a zero-install web arcade showcasing **8 AI-made browser games** hosted on GitHub Pages — playable on desktop and mobile with no accounts or downloads.
+**Mo's Arcade** is a zero-install web arcade showcasing **9 AI-made browser games** hosted on GitHub Pages — playable on desktop and mobile with no accounts or downloads.
 
 ## Cabinets
 
@@ -18,6 +18,7 @@
 | **MIMAR** | Puzzle | [Play MIMAR](https://monav26.github.io/mimar/) — Full-featured offline-capable 2D/3D architectural designer app with live 3D editing, CDA/DHA/LDA bylaws, cost estimation & PDF/DXF/IFC/3D export |
 | **Shahzada** | Action | [Play Shahzada](https://monav26.github.io/shahzada/) — Mughal cinematic action-platformer with toggleable 2D/3D mode & sword combat |
 | **The Outlaw Trail** | Action | [Play The Outlaw Trail](https://monav26.github.io/outlaw-trail/) — 3D mounted Western gunfighting across 10 territories with 10 kingpins, posse trades & dynamic weather |
+| **NFS II: Pakistan** | Racing | [Play NFS II: Pakistan](https://monav26.github.io/nfs-ii-pakistan/) — 3D Three.js Pakistani street racing across 6 real city loops, 21 iconic cars, potholes & dynamic day-to-night laps |
 
 ## Highlights
 - Single-screen responsive arcade grid (desktop + 2-column mobile touch layout)
