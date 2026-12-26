@@ -15,7 +15,7 @@
 | **Privateer 3D** | Action | [Play Privateer 3D](https://monav26.github.io/privateer-3d/) — 3D arcade naval combat across 10 seas, 500 voyages, fort sieges & dynamic weather |
 | **Boots on the Ground** | Adventure | [Play Boots on the Ground](https://monav26.github.io/boots-on-the-ground/) — Archaeological field-survey & excavation sim in 2D and 2.5D diorama views |
 | **Parsec 3D** | Arcade | [Play Parsec 3D](https://monav26.github.io/parsec-3d/) — Offline 3D space-combat shooter with 42 ships, 500 missions & gamepad/touch support |
-| **MIMAR** | Puzzle | [Play MIMAR](https://monav26.github.io/mimar/) — Full-featured offline-capable 2D/3D architectural designer app with live 3D editing, CDA/DHA/LDA bylaws, cost estimation & PDF/DXF/IFC/3D export |
+| **MIMAR** | Tool | [Play MIMAR](https://monav26.github.io/mimar/) — Full-featured offline-capable 2D/3D architectural designer app with live 3D editing, CDA/DHA/LDA bylaws, cost estimation & PDF/DXF/IFC/3D export |
 | **Shahzada** | Action | [Play Shahzada](https://monav26.github.io/shahzada/) — Mughal cinematic action-platformer with toggleable 2D/3D mode & sword combat |
 | **The Outlaw Trail** | Action | [Play The Outlaw Trail](https://monav26.github.io/outlaw-trail/) — 3D mounted Western gunfighting across 10 territories with 10 kingpins, posse trades & dynamic weather |
 
