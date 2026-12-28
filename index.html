@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- MOS-SEC -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://abacus.jasoncameron.dev; frame-src 'self' https://monav26.github.io blob:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>(function(){try{if(window.top!==window.self){var r=document.referrer||'';if(!/^https:\/\/(monav26\.github\.io|([a-z0-9-]+\.)?(itch\.io|itch\.zone))(\/|$)/i.test(r)){window.top.location.replace(location.href);}}}catch(e){}})();</script>
+<!-- /MOS-SEC -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
@@ -648,7 +653,7 @@ html[data-sky="day"] .tag.blue{background:rgba(37,99,235,.1);color:#1d4ed8;box-s
   </main>
   <footer id="foot">
     <small>© 2026 <span id="footerName2">Mo's Arcade</span></small>
-    <div class="foot-r"><a id="tipLink" class="foot-tip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener" title="Support Mo's Arcade on Gumroad"><span class="i-coin"></span><span>SUPPORT ↗</span></a><span class="tag lime" id="shieldFoot">SHIELD ON</span></div>
+    <div class="foot-r"><a id="tipLink" class="foot-tip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener noreferrer" title="Support Mo's Arcade on Gumroad"><span class="i-coin"></span><span>SUPPORT ↗</span></a><span class="tag lime" id="shieldFoot">SHIELD ON</span></div>
   </footer>
 </div>
 <div id="scrim"></div>
@@ -848,7 +853,7 @@ $('#grid').addEventListener('pointerleave',()=>{if(tiltCard){tiltCard.style.tran
 $('#grid').addEventListener('pointerover',e=>{const c=e.target.closest('.card');if(c&&c!==tiltCard)SFX.hover()});
 function playGame(g){if(g.type==='embedded'&&g.html){trackCabinetVisit(g);openTheater(g)}
 else if(g.sample){openDetail(g.id)}
-else{trackCabinetVisit(g);window.open(g.url,'_blank','noopener')}}
+else{trackCabinetVisit(g);(/^https:\/\//i.test(g.url)&&window.open(g.url,'_blank','noopener,noreferrer'))}}
 const PAGE_REGIONS=['#app'].map(s=>document.querySelector(s)).filter(Boolean);
 function setPageInert(on){PAGE_REGIONS.forEach(el=>{el.inert=!!on})}
 let openEl=null,lastFocus=null,drawerOpen=false,detailId=null;
@@ -865,7 +870,7 @@ const coinLabel=g.sample?'ADD REAL LINK':'INSERT COIN';
 const coinSub=emb?'PLAY HERE':g.sample?'SETUP':'START ↗';
 const dshot=g.shot?`<img class="shot k0" src="${esc(g.shot)}" alt="" aria-hidden="true"><div class="shot-scrim" aria-hidden="true"></div>`:'';
 let editBtn='';
-$('#detailBody').innerHTML=`<div class="cab-bezel"><div class="cab-crt">${badges?`<div class="badges">${badges}</div>`:''}${dshot}${coverSVG(g)}</div></div><div class="cab-side"><div class="cab-deck"><div class="cab-deck-top"><div class="cab-joy" aria-hidden="true"><span class="joy-stick"></span><span class="joy-btns"><i></i><i></i></span></div><p class="cab-desc">${esc(g.desc)}</p></div><div class="cab-specs"><span class="diffwrap">${DIFF_LBL[g.diff]} ${pipsHTML(g.diff,hue)}</span><span class="ctrltxt">${esc(emb?'Uses its own controls':GENRE_CTRL[g.genre]||'Mouse / tap / keyboard')}</span></div></div>${g.sample?'<div class="notice"><b>Sample cabinet.</b> Point it at your real game in the Back Office to go live.</div>':''}<div class="cab-door"><button class="coin-btn" id="dPlay"><span class="coin-slot" aria-hidden="true"></span><span>${coinLabel}</span><span class="coin-sub">${coinSub}</span></button><div class="cab-util"><button class="btn btn-o" id="dShare" aria-label="Share this cabinet">${icon('share')} SHARE</button>${emb?`<button class="icon-btn small" id="dDl" title="Download original file" aria-label="Download original file">${icon('dl')}</button>`:`<button class="icon-btn small" id="dCopy" title="Copy game link" aria-label="Copy link">${icon('copy')}</button>`}${editBtn}</div><div class="dsup"><span>Enjoying this cabinet?</span><span><a class="dtip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener">Tip on Gumroad ↗</a></span></div></div></div>`;
+$('#detailBody').innerHTML=`<div class="cab-bezel"><div class="cab-crt">${badges?`<div class="badges">${badges}</div>`:''}${dshot}${coverSVG(g)}</div></div><div class="cab-side"><div class="cab-deck"><div class="cab-deck-top"><div class="cab-joy" aria-hidden="true"><span class="joy-stick"></span><span class="joy-btns"><i></i><i></i></span></div><p class="cab-desc">${esc(g.desc)}</p></div><div class="cab-specs"><span class="diffwrap">${DIFF_LBL[g.diff]} ${pipsHTML(g.diff,hue)}</span><span class="ctrltxt">${esc(emb?'Uses its own controls':GENRE_CTRL[g.genre]||'Mouse / tap / keyboard')}</span></div></div>${g.sample?'<div class="notice"><b>Sample cabinet.</b> Point it at your real game in the Back Office to go live.</div>':''}<div class="cab-door"><button class="coin-btn" id="dPlay"><span class="coin-slot" aria-hidden="true"></span><span>${coinLabel}</span><span class="coin-sub">${coinSub}</span></button><div class="cab-util"><button class="btn btn-o" id="dShare" aria-label="Share this cabinet">${icon('share')} SHARE</button>${emb?`<button class="icon-btn small" id="dDl" title="Download original file" aria-label="Download original file">${icon('dl')}</button>`:`<button class="icon-btn small" id="dCopy" title="Copy game link" aria-label="Copy link">${icon('copy')}</button>`}${editBtn}</div><div class="dsup"><span>Enjoying this cabinet?</span><span><a class="dtip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener noreferrer">Tip on Gumroad ↗</a></span></div></div></div>`;
 const cp=$('#dCopy');if(cp)cp.addEventListener('click',()=>copyText(g.url));const dd=$('#dDl');if(dd)dd.addEventListener('click',()=>exportGame(g));
 $('#dShare').addEventListener('click',()=>shareLink(g.title+" — Mo's Arcade",g.desc,ARCADE_URL+'?game='+encodeURIComponent(g.id)));
 $('#dPlay').addEventListener('click',()=>{audio();SFX.insertCoin();playGame(g)});
