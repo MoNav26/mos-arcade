@@ -204,9 +204,11 @@ body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;o
 .foot-r{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
 #foot a{color:var(--mut);font-size:.78rem}
 #foot a:hover{color:var(--amber)}
-.foot-tip,.foot-hire{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:8px;font-family:var(--pix);font-size:.42rem!important;letter-spacing:.4px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .15s}
+.foot-tip,.foot-hire,.foot-yt{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:8px;font-family:var(--pix);font-size:.42rem!important;letter-spacing:.4px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .15s}
 .foot-tip{background:rgba(255,180,58,.12);border:1px solid rgba(255,180,58,.45);color:var(--amber)!important}
-.foot-tip svg{width:12px;height:12px;flex:none}
+.foot-tip svg,.foot-yt svg{width:12px;height:12px;flex:none}
+.foot-yt{background:rgba(255,82,82,.13);border:1px solid rgba(255,94,94,.53);color:#ff9696!important}
+.foot-yt:hover{background:rgba(255,82,82,.23);border-color:#ff7777;color:var(--ink)!important;transform:translateY(-1px)}
 .foot-tip:hover{background:rgba(255,180,58,.22);border-color:var(--amber);color:var(--ink)!important;transform:translateY(-1px)}
 .foot-hire{background:rgba(62,224,255,.1);border:1px solid rgba(62,224,255,.4);color:var(--cyan)!important}
 .foot-hire:hover{background:rgba(62,224,255,.2);border-color:var(--cyan);color:var(--ink)!important;transform:translateY(-1px)}
@@ -507,7 +509,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:26px}
   .cover{min-height:84px}
 }
 @media(max-width:640px){.th-title b{font-size:.8rem}#thShield{display:none}.th-bar{gap:8px}}
-@media(max-width:560px){#shieldFoot{display:none}.frow{grid-template-columns:1fr}#toasts{left:12px;right:12px;max-width:none}.foot-r{gap:7px}.foot-tip,.foot-hire{padding:5px 8px;font-size:.39rem!important}.cab-modal{width:calc(100vw - 16px);max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:18px 18px 14px 14px}.cab-marq{padding:11px 12px 10px}.cab-vents{display:none}.cab-scroll{padding:10px 11px 12px;gap:10px}.cab-bezel{padding:6px;border-radius:13px}.cab-deck{padding:9px 11px}.cab-deck-top{flex-direction:column;align-items:flex-start;gap:8px}.cab-specs .ctrltxt{text-align:left;min-width:0}.coin-btn{padding:12px 12px;font-size:.58rem}.coin-sub{display:none}}
+@media(max-width:560px){#shieldFoot{display:none}.frow{grid-template-columns:1fr}#toasts{left:12px;right:12px;max-width:none}.foot-r{gap:7px}.foot-tip,.foot-hire,.foot-yt{padding:5px 8px;font-size:.39rem!important}.cab-modal{width:calc(100vw - 16px);max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:18px 18px 14px 14px}.cab-marq{padding:11px 12px 10px}.cab-vents{display:none}.cab-scroll{padding:10px 11px 12px;gap:10px}.cab-bezel{padding:6px;border-radius:13px}.cab-deck{padding:9px 11px}.cab-deck-top{flex-direction:column;align-items:flex-start;gap:8px}.cab-specs .ctrltxt{text-align:left;min-width:0}.coin-btn{padding:12px 12px;font-size:.58rem}.coin-sub{display:none}}
 @media(pointer:coarse){
   .icon-btn{min-width:38px;min-height:38px}
   .btn.small{min-height:34px}
@@ -589,6 +591,7 @@ html[data-sky="day"] #soundBtn.on{color:var(--lime);border-color:rgba(35,110,28,
 html[data-sky="day"] #skyBtn{color:#9a5700;border-color:rgba(184,104,0,.45);background:rgba(240,180,60,.16)}
 html[data-sky="day"] #foot{background:rgba(214,223,237,.88);border-top-color:var(--line)}
 html[data-sky="day"] .foot-tip{background:rgba(184,104,0,.12);border-color:rgba(184,104,0,.4);color:#945300!important}
+html[data-sky="day"] .foot-yt{background:rgba(195,34,42,.10);border-color:rgba(195,34,42,.45);color:#a71b22!important}
 html[data-sky="day"] .foot-hire{background:rgba(0,106,145,.1);border-color:rgba(0,106,145,.36);color:var(--cyan)!important}
 html[data-sky="day"] #scrim{background:rgba(12,22,46,.52)}
 html[data-sky="day"] .drawer{background:linear-gradient(180deg,#dfe6f1,#cfd8e6);border-left-color:var(--line2);box-shadow:-24px 0 60px rgba(15,28,56,.22)}
@@ -653,7 +656,7 @@ html[data-sky="day"] .tag.blue{background:rgba(37,99,235,.1);color:#1d4ed8;box-s
   </main>
   <footer id="foot">
     <small>© 2026 <span id="footerName2">Mo's Arcade</span></small>
-    <div class="foot-r"><a id="tipLink" class="foot-tip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener noreferrer" title="Support Mo's Arcade on Gumroad"><span class="i-coin"></span><span>SUPPORT ↗</span></a><span class="tag lime" id="shieldFoot">SHIELD ON</span></div>
+    <div class="foot-r"><a class="foot-yt" href="https://www.youtube.com/@MoNav26" target="_blank" rel="noopener noreferrer" title="Mo’s Arcade on YouTube — trailers, gameplay and soundtracks" aria-label="Watch Mo’s Arcade on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="currentColor"/><path d="M10 8.5l6 3.5-6 3.5z" fill="var(--bg2)"/></svg><span>YOUTUBE ↗</span></a><a id="tipLink" class="foot-tip" href="https://naveed62.gumroad.com/l/tfftjm" target="_blank" rel="noopener noreferrer" title="Support Mo's Arcade on Gumroad"><span class="i-coin"></span><span>SUPPORT ↗</span></a><span class="tag lime" id="shieldFoot">SHIELD ON</span></div>
   </footer>
 </div>
 <div id="scrim"></div>
