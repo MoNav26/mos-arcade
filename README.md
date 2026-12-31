@@ -18,7 +18,7 @@
 | **MIMAR** | Tool | [Play MIMAR](https://monav26.github.io/mimar/) — Full-featured offline-capable 2D/3D architectural designer app with live 3D editing, CDA/DHA/LDA bylaws, cost estimation & PDF/DXF/IFC/3D export |
 | **Shahzada** | Action | [Play Shahzada](https://monav26.github.io/shahzada/) — Mughal cinematic action-platformer with toggleable 2D/3D mode & sword combat |
 | **The Outlaw Trail** | Action | [Play The Outlaw Trail](https://monav26.github.io/outlaw-trail/) — 3D mounted Western gunfighting across 10 territories with 10 kingpins, posse trades & dynamic weather |
-| **Grand Trunk '97** | Racing | [Play Grand Trunk '97](https://monav26.github.io/nfs-ii-pakistan/) — 3D Three.js Pakistani street racing across 6 real city routes with 32 period cars (1970–2005), twilight HDR postfx, destructible props & P2P multiplayer |
+| **Grand Trunk '97** | Racing | [Play Grand Trunk '97](https://monav26.github.io/gt97-pakistan/) — 3D Three.js Pakistani street racing across 6 real city routes with 32 period cars (1970–2005), twilight HDR postfx, destructible props & P2P multiplayer |
 | **Horde of the Steppe** | Action | [Play Horde of the Steppe](https://monav26.github.io/horde-of-the-steppe/) — 3D & 2D Mongol mounted cavalry warfare across 10 steppe biomes with 10 Khagan bosses, composite bow arrow types, Kheshig warbands & dynamic weather |
 
 ## Highlights
